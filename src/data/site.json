@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "name": "Yogi Firmansyah",
+    "role": "Frontend Developer & Creative Web Builder",
+    "place": "Indonesia",
+    "email": "TODO_ISI_EMAIL"
+  },
+  "links": {
+    "github": "https://github.com/Ygfas"
+  },
+  "manifesto": "Antarmuka yang baik tidak berteriak. Ia mengatur jarak, memberi jeda, dan hanya bergerak saat gerakannya menjelaskan sesuatu.",
+  "karya": [
+    { "id": "k1", "title": "TODO_PROYEK_1", "year": 2026, "role": "Desain & build", "stack": ["Next.js", "Three.js", "GSAP"], "url": "TODO_URL_1" },
+    { "id": "k2", "title": "TODO_PROYEK_2", "year": 2026, "role": "Frontend", "stack": ["Expo", "React Native"], "url": "TODO_URL_2" },
+    { "id": "k3", "title": "TODO_PROYEK_3", "year": 2025, "role": "Frontend", "stack": ["React", "Vite"], "url": "TODO_URL_3" }
+  ],
+  "keahlian": [
+    { "group": "Interface", "items": ["Next.js", "React", "Tailwind", "TypeScript"] },
+    { "group": "Motion", "items": ["GSAP", "Lenis", "Three.js", "CSS transitions"] },
+    { "group": "Craft", "items": ["SVG & canvas", "WebGL", "Performance budget"] },
+    { "group": "Tooling", "items": ["Git", "Vercel", "Expo", "Figma"] }
+  ],
+  "proses": [
+    { "n": "01", "title": "Bingkai", "body": "Satu kalimat tujuan, satu daftar hal yang tidak dikerjakan." },
+    { "n": "02", "title": "Bentuk", "body": "Tata letak dulu; gerakan masuk setelah alurnya jelas." },
+    { "n": "03", "title": "Uji", "body": "Ukur bundel dan frame time, bukan perasaan." }
+  ]
+}
