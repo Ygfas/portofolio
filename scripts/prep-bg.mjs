@@ -1,0 +1,44 @@
+import sharp from "sharp";
+import { mkdir, readFile, stat } from "node:fs/promises";
+
+const SRC = "assets-src/parallax/parallax_layers";
+const OUT = "public/bg";
+const LAYERS = [
+  ["layer-01-sky", "layer_01_background_sky_sun.png"],
+  ["layer-02-mountains", "layer_02_distant_mountains.png"],
+  ["layer-03-pagoda", "layer_03_pagoda_architecture.png"],
+  ["layer-04-foliage", "layer_04_midground_foliage.png"],
+  ["layer-05-tree", "layer_05_foreground_left_tree.png"],
+  ["layer-06-rocks", "layer_06_immediate_foreground_rocks_stream.png"],
+];
+const SIZES = [
+  { w: 1455, q: 82 },
+  { w: 1100, q: 78 },
+];
+
+await mkdir(OUT, { recursive: true });
+const total = { 1455: 0, 1100: 0 };
+
+for (const { w, q } of SIZES) {
+  for (const [name, file] of LAYERS) {
+    const out = `${OUT}/${name}-${w}.webp`;
+    await sharp(`${SRC}/${file}`).resize({ width: w }).webp({ quality: q, effort: 5 }).toFile(out);
+    const size = (await stat(out)).size;
+    total[w] += size;
+    console.log(name, w, `${Math.round(size / 1024)}KB`);
+  }
+
+  const base = await sharp(`${SRC}/${LAYERS[0][1]}`).resize({ width: w }).toBuffer();
+  const overlays = [];
+  for (const [, file] of LAYERS.slice(1)) {
+    overlays.push({ input: await sharp(`${SRC}/${file}`).resize({ width: w }).png().toBuffer() });
+  }
+  const still = await sharp(base).composite(overlays).webp({ quality: 80 }).toBuffer();
+  await sharp(still).toFile(`${OUT}/scene-still-${w}.webp`);
+  total[w] += still.length;
+  console.log("scene-still", w, `${Math.round(still.length / 1024)}KB`);
+}
+
+const cfg = JSON.parse(await readFile(`${SRC}/layers_config.json`, "utf8"));
+console.log("config speeds:", cfg.layers.map((l) => l.speed).join(", "));
+console.log(`TOTAL 1455: ${Math.round(total[1455] / 1024)}KB | 1100: ${Math.round(total[1100] / 1024)}KB`);

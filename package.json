@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prep:bg": "node scripts/prep-bg.mjs",
+    "test": "node --test tests"
   },
   "dependencies": {
     "gsap": "^3.15.1",
