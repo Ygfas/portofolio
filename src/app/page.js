@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import Anatomi from "@/components/sections/Anatomi";
 import ScrollFX from "@/components/ScrollFX";
 
 export default function Page() {
@@ -13,6 +14,7 @@ export default function Page() {
       </a>
       <main id="konten">
         <Hero />
+        <Anatomi />
       </main>
     </>
   );

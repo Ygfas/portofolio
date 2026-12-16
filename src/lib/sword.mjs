@@ -12,6 +12,12 @@ export const KATANA_LAYERS = [
   { id: "aura-front", z: 1.5, renderOrder: 1 },
 ];
 
+/** Label anatomi. anchor = fraksi gambar (0..1) dari kiri-atas plate. */
+export const LABELS = [
+  { id: "blade", label: "Bilah", alt: "blade", kanji: "刃", anchor: [0.52, 0.5] },
+  { id: "scabbard", label: "Sarung", alt: "saya", kanji: "鞘", anchor: [0.5, 0.62] },
+];
+
 /**
  * State tiap plate dari dua progress:
  * - unsheathe (0..1): sarung ditarik turun, bilah muncul.
@@ -24,28 +30,40 @@ export function layerState({ unsheathe = 0, explode = 0 } = {}) {
 
   return {
     "aura-back": {
-      y: n(-0.25 * u - 1.5 * e),
+      y: n(-0.35 * u - 1.35 * e),
       z: n(-0.4 * e),
-      rotZ: n(-0.01 * u - 0.05 * e),
-      opacity: n(0.9 - 0.35 * e),
+      rotZ: n(-0.01 * u - 0.06 * e),
+      opacity: n(0.9 - 0.4 * e),
     },
     scabbard: {
-      y: n(-1.9 * u - 2.8 * e),
+      y: n(-1.9 * u - 2.15 * e),
       z: n(-0.5 * e),
-      rotZ: n(-0.05 * u - 0.1 * e),
-      opacity: n(1 - 0.12 * e),
+      rotZ: n(-0.05 * u - 0.16 * e),
+      opacity: n(1 - 0.15 * e),
     },
     blade: {
-      y: n(0.3 * u + 2.4 * e),
+      y: n(0.3 * u + 1.75 * e),
       z: n(0.4 * e),
-      rotZ: n(0.03 * u + 0.12 * e),
+      rotZ: n(0.03 * u + 0.1 * e),
       opacity: clamp01((u - 0.12) / 0.55),
     },
     "aura-front": {
-      y: n(0.2 * u + 1.9 * e),
+      y: n(0.2 * u - 0.9 * e),
       z: n(0.6 * e),
-      rotZ: n(0.01 * u + 0.06 * e),
-      opacity: n(0.85 - 0.3 * e),
+      rotZ: n(0.01 * u + 0.08 * e),
+      opacity: n(0.85 - 0.35 * e),
     },
   };
+}
+
+/** Kilau singkat tepat saat bilah keluar penuh (0..0.6). */
+export function bladeFlash(unsheathe = 0) {
+  const u = clamp01(unsheathe);
+  const spike = 1 - Math.abs(u - 0.82) / 0.1;
+  return Math.max(0, spike) * 0.6;
+}
+
+/** Seberapa terlihat label anatomi. */
+export function labelVisibility(explode = 0) {
+  return clamp01((explode - 0.28) / 0.3);
 }
