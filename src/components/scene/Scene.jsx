@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clamp01, coverScale, visibleHeight } from "@/lib/scroll.mjs";
+import { swordState, unsheathe } from "@/lib/sword.mjs";
+import { addKatanaLighting, createKatana } from "./katana.mjs";
 
 const FOV = 45;
 const CAM_Z = 16;
@@ -89,6 +91,25 @@ export default function Scene() {
         return { mesh, z: cfg.z };
       });
 
+      // ---- katana + lighting -------------------------------------------
+      const katana = createKatana(THREE);
+      scene.add(katana.group);
+      const { lights } = addKatanaLighting(THREE, scene);
+
+      // env map ringan supaya baja tidak terlihat datar (opsional, dibungkus try)
+      let envTexture = null;
+      try {
+        const { RoomEnvironment } = await import(
+          "three/examples/jsm/environments/RoomEnvironment.js"
+        );
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environment = envTexture;
+        pmrem.dispose();
+      } catch {
+        // tanpa env map: steel tetap jalan dengan 3 lampu
+      }
+
       const fit = () => {
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -105,8 +126,8 @@ export default function Scene() {
       };
       fit();
 
-      const target = { p: 0, mx: 0, my: 0 };
-      const smooth = { p: 0, mx: 0, my: 0 };
+      const target = { p: 0, u: 0, e: 0, mx: 0, my: 0 };
+      const smooth = { p: 0, u: 0, e: 0, mx: 0, my: 0 };
 
       const readProgress = () => {
         const docH = document.documentElement.scrollHeight;
@@ -124,8 +145,34 @@ export default function Scene() {
 
       gsap.registerPlugin(ScrollTrigger);
 
+      const heroTrigger = document.querySelector("#hero")
+        ? ScrollTrigger.create({
+            trigger: "#hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+            onUpdate: (self) => {
+              target.u = self.progress;
+            },
+          })
+        : null;
+
+      const anatomiTrigger = document.querySelector("#anatomi")
+        ? ScrollTrigger.create({
+            trigger: "#anatomi",
+            start: "top 75%",
+            end: "bottom 55%",
+            scrub: true,
+            onUpdate: (self) => {
+              target.e = self.progress;
+            },
+          })
+        : null;
+
       const render = () => {
         smooth.p += (target.p - smooth.p) * 0.09;
+        smooth.u += (target.u - smooth.u) * 0.1;
+        smooth.e += (target.e - smooth.e) * 0.1;
         smooth.mx += (target.mx - smooth.mx) * 0.05;
         smooth.my += (target.my - smooth.my) * 0.05;
 
@@ -136,6 +183,24 @@ export default function Scene() {
         camera.rotation.z = smooth.mx * -0.012;
         camera.lookAt(0, -smooth.p * 0.8, -12);
 
+        // Katana: idles + unsheathe (M2) atau terpecah (M3).
+        katana.group.rotation.y = 0.42 + smooth.mx * 0.12;
+        katana.group.rotation.x = 0.05 + smooth.my * 0.05;
+
+        if (smooth.e < 0.02) {
+          const pulled = unsheathe(smooth.u);
+          katana.parts.saya.position.set(pulled.pos[0], pulled.pos[1], pulled.pos[2]);
+          katana.parts.saya.rotation.z = pulled.rotZ;
+          katana.parts.blade.position.set(0, 0, 0);
+        } else {
+          for (const part of swordState(smooth.e)) {
+            const holder = katana.parts[part.id];
+            holder.position.set(part.pos[0], part.pos[1], part.pos[2]);
+            holder.rotation.z = part.rotZ;
+            holder.rotation.y = part.rotZ * 0.6;
+          }
+        }
+
         renderer.render(scene, camera);
       };
 
@@ -145,10 +210,15 @@ export default function Scene() {
 
       teardown = () => {
         gsap.ticker.remove(tick);
+        heroTrigger?.kill();
+        anatomiTrigger?.kill();
         window.removeEventListener("scroll", readProgress);
         window.removeEventListener("resize", fit);
         window.removeEventListener("pointermove", onPointer);
         scene.clear();
+        katana.dispose();
+        lights.forEach((light) => light.dispose?.());
+        envTexture?.dispose();
         disposables.forEach((item) => item.dispose());
         renderer.dispose();
       };

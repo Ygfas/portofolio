@@ -7,13 +7,13 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] flex-col justify-center pb-20 pt-28"
+      className="relative flex min-h-[100svh] flex-col justify-center pb-16 pt-24"
     >
       <div className="container-page">
         <div className="grid grid-cols-12 items-end gap-6">
           <div className="col-span-12 md:col-span-7 lg:col-span-6">
             {/* panel kertas: teks ink selalu terbaca, juga di atas area gelap aset */}
-            <div className="glass p-7 md:p-10">
+            <div className="glass p-6 md:p-10">
               <div className="flex items-baseline justify-between gap-4">
                 <p className="label">Portfolio · 2026</p>
                 <span lang="ja" aria-hidden="true" className="kanji text-[13px] text-mist">
