@@ -1,51 +1,51 @@
 import { clamp01, easeInOutCubic } from "./scroll.mjs";
 
 /*
- * Sumbu lokal pedang = Y. Bilah menghadap +Y (kissaki di atas), gagang di bawah
- * tsuba. Semua posisi di sini adalah posisi holder (Group) di ruang grup pedang.
+ * Katana = 4 plate 2D (aset user, portrait 756x1344) yang ditumpuk di z berbeda.
+ * Urutan: aura belakang -> sarung -> bilah -> aura depan.
+ * Semua posisi di sini adalah offset world (unit), y = sumbu pedang (vertikal).
  */
-export const PARTS = [
-  { id: "saya", label: "Sarung", alt: "saya", kanji: "鞘", from: [0, 0, 0], to: [0, -3.1, -0.9], rotTo: -0.3, anchor: [0, 4.2, 0] },
-  { id: "habaki", label: "Habaki", alt: "habaki", kanji: "鎺", from: [0, 0, 0], to: [0, 0.9, 0.7], rotTo: -0.12, anchor: [0, 0.2, 0] },
-  { id: "tsuba", label: "Pelindung", alt: "tsuba", kanji: "鍔", from: [0, 0, 0], to: [0, 1.9, 1.6], rotTo: -0.34, anchor: [0, 0.58, 0] },
-  { id: "tsuka", label: "Gagang", alt: "tsuka", kanji: "柄", from: [0, 0, 0], to: [0, 2.8, 2.4], rotTo: -0.22, anchor: [0, -0.78, 0] },
-  { id: "kashira", label: "Kashira", alt: "kashira", kanji: "頭", from: [0, 0, 0], to: [0, 3.9, 3.3], rotTo: -0.38, anchor: [0, -1.6, 0] },
-  { id: "blade", label: "Bilah", alt: "blade", kanji: "刃", from: [0, 0, 0], to: [0, 5.4, -2.6], rotTo: 0.2, anchor: [0, 4.2, 0] },
+export const KATANA_LAYERS = [
+  { id: "aura-back", z: -1.7, renderOrder: -2 },
+  { id: "scabbard", z: 0.35, renderOrder: -1 },
+  { id: "blade", z: 0.5, renderOrder: 0 },
+  { id: "aura-front", z: 1.5, renderOrder: 1 },
 ];
 
-const STAGGER = 0.07;
-const lerp = (a, b, t) => a + (b - a) * t;
+/**
+ * State tiap plate dari dua progress:
+ * - unsheathe (0..1): sarung ditarik turun, bilah muncul.
+ * - explode (0..1): bagian-bagian berpisah untuk section anatomi.
+ */
+export function layerState({ unsheathe = 0, explode = 0 } = {}) {
+  const u = easeInOutCubic(clamp01(unsheathe));
+  const e = easeInOutCubic(clamp01(explode));
+  const n = (v) => v + 0; // normalisasi -0 -> 0
 
-/** State terpecah: progress 0 = utuh, 1 = semua bagian terpisah. */
-export function swordState(progress) {
-  const p = clamp01(progress);
-  return PARTS.map((part, index) => {
-    const start = index * STAGGER;
-    const local = p >= 1 ? 1 : clamp01((p - start) / (1 - start));
-    const k = easeInOutCubic(local);
-    return {
-      id: part.id,
-      pos: [
-        lerp(part.from[0], part.to[0], k),
-        lerp(part.from[1], part.to[1], k),
-        lerp(part.from[2], part.to[2], k),
-      ],
-      rotZ: lerp(0, part.rotTo, k),
-      labelOpacity: clamp01((k - 0.45) / 0.45),
-      progress: k,
-    };
-  });
-}
-
-/** Sarung ditarik turun-menyamping: bilah jadi terlihat. */
-export function unsheathe(progress) {
-  const k = easeInOutCubic(clamp01(progress));
   return {
-    pos: [0, lerp(0, -3.6, k), lerp(0, -0.5, k)],
-    rotZ: lerp(0, -0.55, k),
+    "aura-back": {
+      y: n(-0.25 * u - 1.5 * e),
+      z: n(-0.4 * e),
+      rotZ: n(-0.01 * u - 0.05 * e),
+      opacity: n(0.9 - 0.35 * e),
+    },
+    scabbard: {
+      y: n(-1.9 * u - 2.8 * e),
+      z: n(-0.5 * e),
+      rotZ: n(-0.05 * u - 0.1 * e),
+      opacity: n(1 - 0.12 * e),
+    },
+    blade: {
+      y: n(0.3 * u + 2.4 * e),
+      z: n(0.4 * e),
+      rotZ: n(0.03 * u + 0.12 * e),
+      opacity: clamp01((u - 0.12) / 0.55),
+    },
+    "aura-front": {
+      y: n(0.2 * u + 1.9 * e),
+      z: n(0.6 * e),
+      rotZ: n(0.01 * u + 0.06 * e),
+      opacity: n(0.85 - 0.3 * e),
+    },
   };
-}
-
-export function unsheatheAmount(progress) {
-  return easeInOutCubic(clamp01(progress));
 }

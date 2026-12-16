@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clamp01, coverScale, visibleHeight } from "@/lib/scroll.mjs";
-import { swordState, unsheathe } from "@/lib/sword.mjs";
-import { addKatanaLighting, createKatana } from "./katana.mjs";
+import { KATANA_LAYERS, layerState } from "@/lib/sword.mjs";
 
 const FOV = 45;
 const CAM_Z = 16;
@@ -20,6 +19,10 @@ const BG = [
 const TEX_W = 1455;
 const TEX_H = 672;
 const ASPECT = TEX_W / TEX_H;
+
+// Katana: plate portrait dari aset user.
+const KATANA_ASPECT = 756 / 1344;
+const KATANA_REF_Z = 0.35;
 
 export default function Scene() {
   const canvasRef = useRef(null);
@@ -57,8 +60,7 @@ export default function Scene() {
       }
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMapping = THREE.NoToneMapping;
       renderer.setClearColor(0xc8b7a8, 1);
 
       const scene = new THREE.Scene();
@@ -67,7 +69,9 @@ export default function Scene() {
 
       const disposables = [];
       const loader = new THREE.TextureLoader();
-      const width = window.innerWidth < 900 ? 1100 : TEX_W;
+      const bgWidth = window.innerWidth < 900 ? 1100 : TEX_W;
+      const katanaWidth = window.innerWidth < 900 ? 512 : 756;
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
       const planes = BG.map((cfg, index) => {
         const geometry = new THREE.PlaneGeometry(1, 1);
@@ -77,13 +81,13 @@ export default function Scene() {
         });
         const mesh = new THREE.Mesh(geometry, material);
         mesh.position.z = cfg.z;
-        mesh.renderOrder = -BG.length + index;
+        mesh.renderOrder = -20 + index;
         scene.add(mesh);
         disposables.push(geometry, material);
 
-        const texture = loader.load(`/bg/${cfg.id}-${width}.webp`);
+        const texture = loader.load(`/bg/${cfg.id}-${bgWidth}.webp`);
         texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        texture.anisotropy = maxAniso;
         material.map = texture;
         material.needsUpdate = true;
         disposables.push(texture);
@@ -91,24 +95,28 @@ export default function Scene() {
         return { mesh, z: cfg.z };
       });
 
-      // ---- katana + lighting -------------------------------------------
-      const katana = createKatana(THREE);
-      scene.add(katana.group);
-      const { lights } = addKatanaLighting(THREE, scene);
+      // ---- plate katana (aura belakang, sarung, bilah, aura depan) --------
+      const katanaPlanes = KATANA_LAYERS.map((cfg, index) => {
+        const geometry = new THREE.PlaneGeometry(1, 1);
+        const material = new THREE.MeshBasicMaterial({
+          transparent: true,
+          depthWrite: false,
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.z = cfg.z;
+        mesh.renderOrder = -6 + index;
+        scene.add(mesh);
+        disposables.push(geometry, material);
 
-      // env map ringan supaya baja tidak terlihat datar (opsional, dibungkus try)
-      let envTexture = null;
-      try {
-        const { RoomEnvironment } = await import(
-          "three/examples/jsm/environments/RoomEnvironment.js"
-        );
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.environment = envTexture;
-        pmrem.dispose();
-      } catch {
-        // tanpa env map: steel tetap jalan dengan 3 lampu
-      }
+        const texture = loader.load(`/katana/${cfg.id}-${katanaWidth}.webp`);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = maxAniso;
+        material.map = texture;
+        material.needsUpdate = true;
+        disposables.push(texture);
+
+        return { id: cfg.id, mesh, material, baseZ: cfg.z, isAura: cfg.id.startsWith("aura") };
+      });
 
       const fit = () => {
         const w = window.innerWidth;
@@ -116,12 +124,27 @@ export default function Scene() {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+
         planes.forEach(({ mesh, z }) => {
           const distance = CAM_Z - z;
           const visH = visibleHeight(distance, FOV);
           const visW = visH * (w / h);
           const { w: pw, h: ph } = coverScale({ visW, visH, aspect: ASPECT });
           mesh.scale.set(pw, ph, 1);
+        });
+
+        // Semua plate katana dihitung dari satu jarak acuan supaya tetap
+        // terdaftar (registered) walau z-nya berbeda.
+        const refDist = CAM_Z - KATANA_REF_Z;
+        const refH = visibleHeight(refDist, FOV) * 0.97;
+        const refW = refH * (w / h);
+        const spread = w < 768 ? 0 : refW * 0.26;
+
+        katanaPlanes.forEach(({ mesh, baseZ, isAura }) => {
+          const k = (CAM_Z - baseZ) / refDist;
+          const planeH = refH * k * (isAura ? 1.18 : 1);
+          mesh.scale.set(planeH * KATANA_ASPECT, planeH, 1);
+          mesh.position.x = spread * k;
         });
       };
       fit();
@@ -183,23 +206,15 @@ export default function Scene() {
         camera.rotation.z = smooth.mx * -0.012;
         camera.lookAt(0, -smooth.p * 0.8, -12);
 
-        // Katana: idles + unsheathe (M2) atau terpecah (M3).
-        katana.group.rotation.y = 0.42 + smooth.mx * 0.12;
-        katana.group.rotation.x = 0.05 + smooth.my * 0.05;
-
-        if (smooth.e < 0.02) {
-          const pulled = unsheathe(smooth.u);
-          katana.parts.saya.position.set(pulled.pos[0], pulled.pos[1], pulled.pos[2]);
-          katana.parts.saya.rotation.z = pulled.rotZ;
-          katana.parts.blade.position.set(0, 0, 0);
-        } else {
-          for (const part of swordState(smooth.e)) {
-            const holder = katana.parts[part.id];
-            holder.position.set(part.pos[0], part.pos[1], part.pos[2]);
-            holder.rotation.z = part.rotZ;
-            holder.rotation.y = part.rotZ * 0.6;
-          }
-        }
+        const state = layerState({ unsheathe: smooth.u, explode: smooth.e });
+        katanaPlanes.forEach(({ id, mesh, material, baseZ }) => {
+          const s = state[id];
+          mesh.position.y = s.y;
+          mesh.position.z = baseZ + s.z * 0.5;
+          mesh.rotation.z = s.rotZ + smooth.mx * 0.012;
+          mesh.rotation.y = smooth.mx * 0.05;
+          material.opacity = s.opacity;
+        });
 
         renderer.render(scene, camera);
       };
@@ -216,9 +231,6 @@ export default function Scene() {
         window.removeEventListener("resize", fit);
         window.removeEventListener("pointermove", onPointer);
         scene.clear();
-        katana.dispose();
-        lights.forEach((light) => light.dispose?.());
-        envTexture?.dispose();
         disposables.forEach((item) => item.dispose());
         renderer.dispose();
       };
@@ -236,18 +248,10 @@ export default function Scene() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-    >
-      {/* fallback hanya dipasang kalau WebGL gagal: hemat 100KB saat canvas jalan */}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {webglFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/bg/scene-still-1100.webp"
-          alt=""
-          className="h-full w-full object-cover"
-        />
+        <img src="/bg/scene-still-1100.webp" alt="" className="h-full w-full object-cover" />
       ) : null}
       <canvas
         ref={canvasRef}
