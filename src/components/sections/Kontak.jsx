@@ -40,7 +40,7 @@ export default function Kontak() {
   return (
     <section id="kontak" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
-        <SectionHead n="06" title="Kontak" note="Satu pesan sudah cukup" />
+        <SectionHead n="07" title="Kontak" note="Satu pesan sudah cukup" />
         <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal data-parallax="0.08">
           <video
             ref={videoRef}

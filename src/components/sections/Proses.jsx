@@ -5,7 +5,7 @@ export default function Proses() {
   return (
     <section id="proses" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
-        <SectionHead n="05" title="Proses" note="Tiga langkah, tidak lebih" />
+        <SectionHead n="06" title="Proses" note="Tiga langkah, tidak lebih" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {data.proses.map((step, index) => (
             <div key={step.n} data-reveal data-parallax="0.14" style={{ transitionDelay: `${index * 70}ms` }}>

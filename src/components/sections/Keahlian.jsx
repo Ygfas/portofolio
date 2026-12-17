@@ -5,7 +5,7 @@ export default function Keahlian() {
   return (
     <section id="keahlian" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
-        <SectionHead n="04" title="Keahlian" note="Alat, bukan identitas" />
+        <SectionHead n="05" title="Keahlian" note="Alat, bukan identitas" />
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {data.keahlian.map((group, index) => (
             <div

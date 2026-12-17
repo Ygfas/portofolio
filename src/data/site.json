@@ -9,6 +9,18 @@
     "github": "https://github.com/Ygfas"
   },
   "manifesto": "Antarmuka yang baik tidak berteriak. Ia mengatur jarak, memberi jeda, dan hanya bergerak saat gerakannya menjelaskan sesuatu.",
+  "tentang": {
+    "lead": "Saya membangun antarmuka web dan aplikasi Android dari Indonesia.",
+    "p1": "Proyek terakhir: katalog e-commerce dengan login Google dan pembayaran Midtrans, konverter berkas yang seluruhnya jalan di browser, dan beberapa halaman yang hidup dari gerak scroll.",
+    "p2": "Cara kerja saya sederhana: tata letak dulu, gerakan kemudian. Setiap bagian harus punya alasan untuk ada — kalau tidak, ia dihapus.",
+    "fakta": [
+      { "label": "Basis", "value": "Indonesia" },
+      { "label": "GitHub sejak", "value": "Oktober 2024" },
+      { "label": "Repo publik", "value": "15" },
+      { "label": "Fokus", "value": "Interface & motion" },
+      { "label": "Tumpukan", "value": "Next.js · Expo · GSAP" }
+    ]
+  },
   "karya": [
     {
       "id": "cva",

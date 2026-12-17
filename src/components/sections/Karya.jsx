@@ -30,7 +30,7 @@ export default function Karya() {
   return (
     <section id="karya" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
-        <SectionHead n="03" title="Karya" note={`${data.karya.length} dari 15 repo publik`} />
+        <SectionHead n="04" title="Karya" note={`${data.karya.length} dari 15 repo publik`} />
         <ul className="flex flex-col gap-3">
           {data.karya.map((item, index) => (
             <li

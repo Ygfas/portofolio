@@ -7,7 +7,7 @@ export default function Anatomi() {
       className="relative min-h-[150vh] py-[clamp(88px,11vw,168px)]"
     >
       <div className="container-page">
-        <SectionHead n="02" title="Anatomi" note="Satu bilah, satu sarung" />
+        <SectionHead n="03" title="Anatomi" note="Satu bilah, satu sarung" />
 
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-5">
