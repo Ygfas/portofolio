@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #17130e;
-  --color-ink-soft: #3a342c;
-  --color-paper: #f1e9da;
-  --color-paper-hi: #faf5ec;
-  --color-mist: #6e6558;
-  --color-vermilion: #b3261e;
+  --color-ink: #f2efe8;
+  --color-ink-soft: #d8d3c9;
+  --color-paper: #0b0b0a;
+  --color-paper-hi: #f7f4ee;
+  --color-mist: #948d82;
+  --color-vermilion: #e0483b;
   --color-sun: #d0342c;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -15,7 +15,7 @@
 
 @layer base {
   html {
-    background: #c8b7a8;
+    background: #0b0b0a;
   }
   body {
     background: transparent;
@@ -26,7 +26,7 @@
   }
   ::selection {
     background: var(--color-vermilion);
-    color: var(--color-paper-hi);
+    color: var(--color-paper);
   }
   :focus-visible {
     outline: 2px solid var(--color-vermilion);
@@ -69,16 +69,18 @@
     letter-spacing: -0.035em;
   }
   .glass {
-    background: rgba(250, 245, 236, 0.72);
-    backdrop-filter: blur(14px) saturate(1.05);
-    -webkit-backdrop-filter: blur(14px) saturate(1.05);
-    border: 1px solid rgba(23, 19, 14, 0.1);
+    background: rgba(10, 10, 9, 0.62);
+    backdrop-filter: blur(18px) saturate(1.1);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    border: 1px solid rgba(242, 239, 232, 0.14);
     border-radius: 18px;
-    box-shadow: 0 24px 60px -32px rgba(23, 19, 14, 0.45);
+    box-shadow:
+      0 30px 80px -40px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
   .hairline {
     height: 1px;
-    background: rgba(23, 19, 14, 0.14);
+    background: rgba(242, 239, 232, 0.16);
   }
   .kanji {
     font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;

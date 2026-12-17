@@ -277,12 +277,18 @@ export default function Scene() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {webglFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src="/bg/scene-still-1100.webp" alt="" className="h-full w-full object-cover" />
+        <img
+          src="/bg/scene-still-1100.webp"
+          alt=""
+          className="h-full w-full object-cover grayscale contrast-[1.05]"
+        />
       ) : null}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 h-full w-full ${webglFailed ? "hidden" : ""}`}
+        className={`absolute inset-0 h-full w-full grayscale contrast-[1.05] ${webglFailed ? "hidden" : ""}`}
       />
+      {/* scrim: art monokrom tetap terlihat, teks di luar panel tetap terbaca */}
+      <div className="absolute inset-0 bg-paper/50" />
 
       {/* label anatomi: posisi ditulis dari proyeksi 3D, teksnya tetap HTML */}
       <ol aria-label="Anatomi pedang" className="pointer-events-none absolute inset-0 hidden md:block">
