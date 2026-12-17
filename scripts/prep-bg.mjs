@@ -43,15 +43,18 @@ for (const { w, q } of SIZES) {
     console.log(name, w, `${Math.round(size / 1024)}KB`);
   }
 
-  const base = await sharp(`${SRC}/${LAYERS[0][1]}`).resize({ width: w }).toBuffer();
-  const overlays = [];
-  for (const [, file] of LAYERS.slice(1)) {
-    overlays.push({ input: await sharp(`${SRC}/${file}`).resize({ width: w }).png().toBuffer() });
+  // still hanya dipakai sebagai fallback <img> saat WebGL gagal, cukup satu ukuran.
+  if (w === 1100) {
+    const base = await sharp(`${SRC}/${LAYERS[0][1]}`).resize({ width: w }).toBuffer();
+    const overlays = [];
+    for (const [, file] of LAYERS.slice(1)) {
+      overlays.push({ input: await sharp(`${SRC}/${file}`).resize({ width: w }).png().toBuffer() });
+    }
+    const still = await sharp(base).composite(overlays).webp({ quality: 80 }).toBuffer();
+    await sharp(still).toFile(`${OUT}/scene-still-${w}.webp`);
+    total[w] += still.length;
+    console.log("scene-still", w, `${Math.round(still.length / 1024)}KB`);
   }
-  const still = await sharp(base).composite(overlays).webp({ quality: 80 }).toBuffer();
-  await sharp(still).toFile(`${OUT}/scene-still-${w}.webp`);
-  total[w] += still.length;
-  console.log("scene-still", w, `${Math.round(still.length / 1024)}KB`);
 }
 
 for (const { w, q } of KATANA_SIZES) {
@@ -61,14 +64,6 @@ for (const { w, q } of KATANA_SIZES) {
     console.log("katana", name, w, `${Math.round((await stat(out)).size / 1024)}KB`);
   }
 }
-
-const katanaStill = await sharp(`${KATANA_SRC}/${KATANA[0][1]}`)
-  .resize({ width: 756 })
-  .composite(KATANA.slice(1).map(([, file]) => ({ input: `${KATANA_SRC}/${file}` })))
-  .webp({ quality: 82 })
-  .toBuffer();
-await sharp(katanaStill).toFile("public/katana/still-756.webp");
-console.log("katana still", `${Math.round(katanaStill.length / 1024)}KB`);
 
 const cfg = JSON.parse(await readFile(`${SRC}/layers_config.json`, "utf8"));
 console.log("bg speeds:", cfg.layers.map((l) => l.speed).join(", "));

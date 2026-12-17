@@ -13,12 +13,12 @@ export default function Page() {
     <>
       <ScrollFX />
       <a
-        href="#hero"
+        href="#konten"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper-hi focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Lewati ke konten
       </a>
-      <main id="konten">
+      <main id="konten" tabIndex={-1} className="outline-none">
         <Hero />
         <Manifesto />
         <Anatomi />

@@ -60,9 +60,11 @@ export default function Scene() {
         return;
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      // ponytail: pixel ratio dibatasi 1.5 (bukan DPR penuh) — scene di belakang
+      // scrim + blur, jadi bedanya tak terlihat tapi biaya fill turun drastis.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.toneMapping = THREE.NoToneMapping;
-      renderer.setClearColor(0xc8b7a8, 1);
+      renderer.setClearColor(0x0b0b0a, 1);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 120);
@@ -70,6 +72,14 @@ export default function Scene() {
 
       const disposables = [];
       const loader = new THREE.TextureLoader();
+      // Frame dianggap "kotor" saat ada hal yang mengubah gambar: tekstur selesai
+      // dimuat, resize, atau nilai gerak belum konvergen.
+      let painted = false;
+      let repaint = () => {};
+      const invalidate = () => {
+        painted = false;
+        repaint();
+      };
       const bgWidth = window.innerWidth < 900 ? 1100 : TEX_W;
       const katanaWidth = window.innerWidth < 900 ? 512 : 756;
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -86,7 +96,7 @@ export default function Scene() {
         scene.add(mesh);
         disposables.push(geometry, material);
 
-        const texture = loader.load(`/bg/${cfg.id}-${bgWidth}.webp`);
+        const texture = loader.load(`/bg/${cfg.id}-${bgWidth}.webp`, invalidate);
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.anisotropy = maxAniso;
         material.map = texture;
@@ -109,7 +119,7 @@ export default function Scene() {
         scene.add(mesh);
         disposables.push(geometry, material);
 
-        const texture = loader.load(`/katana/${cfg.id}-${katanaWidth}.webp`);
+        const texture = loader.load(`/katana/${cfg.id}-${katanaWidth}.webp`, invalidate);
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.anisotropy = maxAniso;
         material.map = texture;
@@ -122,6 +132,7 @@ export default function Scene() {
       const labelVec = new THREE.Vector3();
 
       const fit = () => {
+        invalidate();
         const w = window.innerWidth;
         const h = window.innerHeight;
         renderer.setSize(w, h, false);
@@ -180,6 +191,7 @@ export default function Scene() {
             scrub: true,
             onUpdate: (self) => {
               target.u = self.progress;
+              if (reduced) repaint();
             },
           })
         : null;
@@ -192,16 +204,36 @@ export default function Scene() {
             scrub: true,
             onUpdate: (self) => {
               target.e = self.progress;
+              if (reduced) repaint();
             },
           })
         : null;
 
       const render = () => {
-        smooth.p += (target.p - smooth.p) * 0.09;
-        smooth.u += (target.u - smooth.u) * 0.1;
-        smooth.e += (target.e - smooth.e) * 0.1;
-        smooth.mx += (target.mx - smooth.mx) * 0.05;
-        smooth.my += (target.my - smooth.my) * 0.05;
+        // reduced-motion: langsung ke nilai target (tanpa pelunakan), jadi satu
+        // frame per event scroll/resize sudah cukup dan tidak ada animasi.
+        const k0 = reduced ? 1 : 0.09;
+        const k1 = reduced ? 1 : 0.1;
+        const k2 = reduced ? 1 : 0.05;
+        smooth.p += (target.p - smooth.p) * k0;
+        smooth.u += (target.u - smooth.u) * k1;
+        smooth.e += (target.e - smooth.e) * k1;
+        smooth.mx += (target.mx - smooth.mx) * k2;
+        smooth.my += (target.my - smooth.my) * k2;
+
+        // Diam = tidak perlu paint. Tanpa ini scene membakar CPU/GPU 60fps
+        // selamanya walau semua nilai sudah berhenti (idle, tab di background).
+        if (
+          !reduced &&
+          painted &&
+          Math.abs(target.p - smooth.p) < 1e-4 &&
+          Math.abs(target.u - smooth.u) < 1e-4 &&
+          Math.abs(target.e - smooth.e) < 1e-4 &&
+          Math.abs(target.mx - smooth.mx) < 1e-4 &&
+          Math.abs(target.my - smooth.my) < 1e-4
+        ) {
+          return;
+        }
 
         // Kamera dolly: parallax per kedalaman muncul dari proyeksi perspektif.
         camera.position.z = CAM_Z - smooth.p * 4.2;
@@ -228,6 +260,7 @@ export default function Scene() {
         katanaById.blade.material.color.setScalar(1 + flash);
 
         renderer.render(scene, camera);
+        painted = true;
 
         // label anatomi: proyeksikan anchor plate ke koordinat layar
         const labelAlpha = labelVisibility(smooth.e);
@@ -246,11 +279,23 @@ export default function Scene() {
       };
 
       const tick = () => render();
-      if (!reduced) gsap.ticker.add(tick);
+      // reduced-motion: tidak ada rAF loop, cukup render ulang saat scroll/resize
+      const redraw = () => render();
+      if (!reduced) {
+        gsap.ticker.add(tick);
+      } else {
+        window.addEventListener("scroll", redraw, { passive: true });
+        window.addEventListener("resize", redraw);
+        // di mode ini tidak ada ticker: gambar ulang sinkron setiap nilai target
+        // berubah (ScrollTrigger/resize/tekstur selesai dimuat).
+        repaint = () => render();
+      }
       render();
 
       teardown = () => {
         gsap.ticker.remove(tick);
+        window.removeEventListener("scroll", redraw);
+        window.removeEventListener("resize", redraw);
         heroTrigger?.kill();
         anatomiTrigger?.kill();
         window.removeEventListener("scroll", readProgress);
