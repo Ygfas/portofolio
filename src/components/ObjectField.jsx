@@ -128,19 +128,34 @@ export default function ObjectField() {
         renderer.render(scene, camera);
       };
 
-      let visible = true;
-      const io = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-      });
-      io.observe(canvas);
-
       let raf = 0;
       const loop = () => {
-        if (visible) render();
+        render();
         raf = requestAnimationFrame(loop);
       };
+      const start = () => {
+        if (!raf) raf = requestAnimationFrame(loop);
+      };
+      const stop = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      };
 
-      if (reduced) {
+      const reducedMode = reduced;
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (reducedMode) {
+            if (entry.isIntersecting) render();
+            return;
+          }
+          if (entry.isIntersecting) start();
+          else stop();
+        },
+        { rootMargin: "120px" },
+      );
+      io.observe(canvas);
+
+      if (reducedMode) {
         render();
         window.addEventListener("scroll", render, { passive: true });
         window.addEventListener("resize", fit);
@@ -149,11 +164,10 @@ export default function ObjectField() {
         window.addEventListener("resize", fit);
         window.addEventListener("pointermove", onPointer, { passive: true });
         readProgress();
-        raf = requestAnimationFrame(loop);
       }
 
       teardown = () => {
-        cancelAnimationFrame(raf);
+        stop();
         io.disconnect();
         window.removeEventListener("scroll", readProgress);
         window.removeEventListener("scroll", render);

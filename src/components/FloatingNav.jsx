@@ -26,17 +26,14 @@ export default function FloatingNav() {
     return () => observer.disconnect();
   }, []);
 
-  // "liquid": sorotan lembut mengikuti kursor di dalam pill.
+  // "liquid": koordinat pointer ditulis ke CSS var; opacity diatur CSS :hover,
+  // jadi tidak ada state yang bisa "nyangkut" saat pointer keluar.
   const onPointerMove = (event) => {
     const pill = pillRef.current;
     if (!pill) return;
     const rect = pill.getBoundingClientRect();
     pill.style.setProperty("--mx", `${event.clientX - rect.left}px`);
     pill.style.setProperty("--my", `${event.clientY - rect.top}px`);
-    pill.style.setProperty("--liquid", "1");
-  };
-  const onPointerLeave = () => {
-    pillRef.current?.style.setProperty("--liquid", "0");
   };
 
   const goTo = (index) => {
@@ -60,8 +57,7 @@ export default function FloatingNav() {
         <div
           ref={pillRef}
           onPointerMove={onPointerMove}
-          onPointerLeave={onPointerLeave}
-          className="relative flex items-center gap-0.5 overflow-x-auto rounded-full border border-glass-line bg-glass p-1.5 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="nav-pill relative flex items-center gap-0.5 overflow-x-auto rounded-full border border-glass-line bg-glass p-1.5 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <span aria-hidden="true" className="nav-liquid" />
 

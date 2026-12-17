@@ -3,11 +3,11 @@
 /* Rail progres section: garis 1px yang terisi seiring bagian ini digulir.
    Dipakai di Anatomi (section 150vh) supaya ruang kosongnya punya penanda. */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function ProgressRail({ target = "#anatomi" }) {
   const fillRef = useRef(null);
-  const [persen, setPersen] = useState(0);
+  const textRef = useRef(null);
 
   useEffect(() => {
     const section = document.querySelector(target);
@@ -20,7 +20,7 @@ export default function ProgressRail({ target = "#anatomi" }) {
       const span = rect.height - window.innerHeight;
       const progress = span <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / span));
       if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress.toFixed(3)})`;
-      setPersen(Math.round(progress * 100));
+      if (textRef.current) textRef.current.textContent = `${String(Math.round(progress * 100)).padStart(3, "0")}%`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -38,7 +38,7 @@ export default function ProgressRail({ target = "#anatomi" }) {
 
   return (
     <div className="sticky top-1/2 flex -translate-y-1/2 flex-col items-end gap-3">
-      <span className="label !text-vermilion">{String(persen).padStart(3, "0")}%</span>
+      <span ref={textRef} className="label !text-vermilion">000%</span>
       <span className="relative block h-36 w-px overflow-hidden bg-ink/15">
         <span
           ref={fillRef}

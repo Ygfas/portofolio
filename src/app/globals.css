@@ -12,8 +12,8 @@
   --color-invert: #14110e;
   --color-invert-ink: #fbf7f0;
   --color-sun: #d0342c;
-  --color-glass: rgba(251, 247, 240, 0.72);
-  --color-glass-line: rgba(20, 17, 14, 0.1);
+  --color-glass: rgba(251, 247, 240, 0.82);
+  --color-glass-line: rgba(20, 17, 14, 0.16);
   --color-rule: rgba(20, 17, 14, 0.14);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -109,10 +109,10 @@ html.dark {
     opacity: 0.5;
   }
   html.dark .scene-scrim {
-    opacity: 0.5;
+    opacity: 0.42;
   }
   html:not(.dark) .scene-scrim {
-    opacity: 0.8;
+    opacity: 0.86;
   }
   .kanji {
     font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
@@ -170,9 +170,12 @@ html.dark {
       color-mix(in srgb, var(--color-vermilion) 38%, transparent),
       transparent 70%
     );
-    opacity: calc(var(--liquid, 0) * 0.7);
+    opacity: 0;
     filter: blur(10px);
     transition: opacity 0.35s ease;
+  }
+  .nav-pill:hover .nav-liquid {
+    opacity: 0.7;
   }
 }
 

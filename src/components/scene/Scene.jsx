@@ -112,6 +112,11 @@ export default function Scene() {
           transparent: true,
           depthWrite: false,
         });
+        // Aura: additive supaya menyala sebagai gradasi merah, bukan tempelan.
+        if (cfg.id.startsWith("aura")) {
+          material.blending = THREE.AdditiveBlending;
+          material.color = new THREE.Color(0xf4604c);
+        }
         const mesh = new THREE.Mesh(geometry, material);
         mesh.position.z = cfg.z;
         mesh.renderOrder = -6 + index;
@@ -308,12 +313,12 @@ export default function Scene() {
         <img
           src="/bg/scene-still-1100.webp"
           alt=""
-          className="h-full w-full object-cover grayscale contrast-[1.05]"
+          className="h-full w-full object-cover contrast-[1.05]"
         />
       ) : null}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 h-full w-full grayscale contrast-[1.05] ${webglFailed ? "hidden" : ""}`}
+        className={`absolute inset-0 h-full w-full contrast-[1.05] saturate-[1.4] ${webglFailed ? "hidden" : ""}`}
       />
       {/* scrim: art monokrom tetap terlihat, teks di luar panel tetap terbaca */}
       <div className="scene-scrim absolute inset-0" />
