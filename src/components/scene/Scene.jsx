@@ -212,9 +212,9 @@ export default function Scene() {
       const render = () => {
         // reduced-motion: langsung ke nilai target (tanpa pelunakan), jadi satu
         // frame per event scroll/resize sudah cukup dan tidak ada animasi.
-        const k0 = reduced ? 1 : 0.09;
-        const k1 = reduced ? 1 : 0.1;
-        const k2 = reduced ? 1 : 0.05;
+        const k0 = reduced ? 1 : 0.06;
+        const k1 = reduced ? 1 : 0.07;
+        const k2 = reduced ? 1 : 0.04;
         smooth.p += (target.p - smooth.p) * k0;
         smooth.u += (target.u - smooth.u) * k1;
         smooth.e += (target.e - smooth.e) * k1;

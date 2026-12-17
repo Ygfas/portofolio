@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function SplitWords({ text, as: Tag = "span", className = "", stagger = 0.05 }) {
+export default function SplitWords({ text, as: Tag = "span", className = "", stagger = 0.07 }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function SplitWords({ text, as: Tag = "span", className = "", sta
             trigger: el,
             start: "top 88%",
             end: "bottom 52%",
-            scrub: 1.8,
+            scrub: 3,
           },
         },
       );

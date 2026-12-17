@@ -41,16 +41,16 @@ export default function ScrollFX() {
         const k = parseFloat(el.dataset.parallax) || 0.08;
         return gsap.fromTo(
           el,
-          { y: -160 * k, rotate: -k * 6 },
+          { y: -240 * k, rotate: -k * 7 },
           {
-            y: 160 * k,
-            rotate: k * 6,
+            y: 240 * k,
+            rotate: k * 7,
             ease: "none",
             scrollTrigger: {
               trigger: el,
               start: "top bottom",
               end: "bottom top",
-              scrub: 1.8,
+              scrub: 3,
               invalidateOnRefresh: true,
             },
           },

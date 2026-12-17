@@ -15,7 +15,7 @@ export default function Tilt({ children, className = "", max = 6, lift = 10 }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.matchMedia("(hover: none)").matches) return;
 
-    const rx = gsap.quickTo(el, "rotationX", { duration: 0.9, ease: "power3.out" });
+    const rx = gsap.quickTo(el, "rotationX", { duration: 1.4, ease: "power3.out" });
     const ry = gsap.quickTo(el, "rotationY", { duration: 0.9, ease: "power3.out" });
     const tz = gsap.quickTo(el, "z", { duration: 0.9, ease: "power3.out" });
     gsap.set(el, { transformPerspective: 900 });

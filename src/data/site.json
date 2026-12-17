@@ -94,6 +94,14 @@
       "repo": "https://github.com/Ygfas/gift"
     }
   ],
+  "anatomi": [
+    { "n": "01", "kanji": "鞘", "name": "Saya", "note": "Sarung: menjaga bilah dari udara dan benturan." },
+    { "n": "02", "kanji": "鎺", "name": "Habaki", "note": "Kunci bilah di mulut sarung, satu-satunya logam yang selalu menyentuh bilah." },
+    { "n": "03", "kanji": "鍔", "name": "Tsuba", "note": "Pelindung tangan, sekaligus penyeimbang berat." },
+    { "n": "04", "kanji": "柄", "name": "Tsuka", "note": "Gagang: tempat seluruh kendali bertumpu." },
+    { "n": "05", "kanji": "頭", "name": "Kashira", "note": "Ujung gagang, penutup yang menentukan apakah pegangan terasa utuh." },
+    { "n": "06", "kanji": "刃", "name": "Ha", "note": "Bilah: bagian yang terlihat, hasil dari lima bagian sebelumnya." }
+  ],
   "keahlian": [
     { "group": "Interface", "items": ["Next.js", "React", "Tailwind", "TypeScript"] },
     { "group": "Motion", "items": ["GSAP", "Lenis", "Three.js", "CSS transitions"] },
