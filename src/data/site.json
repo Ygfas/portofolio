@@ -14,11 +14,26 @@
     "p1": "Proyek terakhir: katalog e-commerce dengan login Google dan pembayaran Midtrans, konverter berkas yang seluruhnya jalan di browser, dan beberapa halaman yang hidup dari gerak scroll.",
     "p2": "Cara kerja saya sederhana: tata letak dulu, gerakan kemudian. Setiap bagian harus punya alasan untuk ada — kalau tidak, ia dihapus.",
     "fakta": [
-      { "label": "Basis", "value": "Indonesia" },
-      { "label": "GitHub sejak", "value": "Oktober 2024" },
-      { "label": "Repo publik", "value": "15" },
-      { "label": "Fokus", "value": "Interface & motion" },
-      { "label": "Tumpukan", "value": "Next.js · Expo · GSAP" }
+      {
+        "label": "Basis",
+        "value": "Indonesia"
+      },
+      {
+        "label": "GitHub sejak",
+        "value": "Oktober 2024"
+      },
+      {
+        "label": "Repo publik",
+        "value": "15"
+      },
+      {
+        "label": "Fokus",
+        "value": "Interface & motion"
+      },
+      {
+        "label": "Tumpukan",
+        "value": "Next.js · Expo · GSAP"
+      }
     ]
   },
   "karya": [
@@ -30,7 +45,11 @@
       "role": "Build & UI",
       "lang": "JavaScript",
       "stars": 0,
-      "stack": ["Next.js", "Tailwind", "TypeScript"],
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "TypeScript"
+      ],
       "url": "https://github.com/Ygfas/cva"
     },
     {
@@ -41,7 +60,11 @@
       "role": "Full-stack",
       "lang": "JavaScript",
       "stars": 0,
-      "stack": ["Next.js", "GSAP", "Vercel"],
+      "stack": [
+        "Next.js",
+        "GSAP",
+        "Vercel"
+      ],
       "url": "https://verse-phone.vercel.app",
       "repo": "https://github.com/Ygfas/VersePhone"
     },
@@ -53,7 +76,11 @@
       "role": "Mobile",
       "lang": "JavaScript",
       "stars": 1,
-      "stack": ["Expo", "React Native", "Tailwind"],
+      "stack": [
+        "Expo",
+        "React Native",
+        "Tailwind"
+      ],
       "url": "https://github.com/Ygfas/VersePhone-mobile",
       "repo": "https://github.com/Ygfas/VersePhone-mobile"
     },
@@ -65,7 +92,11 @@
       "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
-      "stack": ["Next.js", "GSAP", "Vercel"],
+      "stack": [
+        "Next.js",
+        "GSAP",
+        "Vercel"
+      ],
       "url": "https://astraea-mu.vercel.app",
       "repo": "https://github.com/Ygfas/Astraea"
     },
@@ -77,7 +108,11 @@
       "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
-      "stack": ["React", "Three.js", "Vite"],
+      "stack": [
+        "React",
+        "Three.js",
+        "Vite"
+      ],
       "url": "https://image-search-ten-zeta.vercel.app",
       "repo": "https://github.com/Ygfas/image-search"
     },
@@ -89,28 +124,67 @@
       "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
-      "stack": ["React", "GSAP", "Vite"],
+      "stack": [
+        "React",
+        "GSAP",
+        "Vite"
+      ],
       "url": "https://gift-l.vercel.app",
       "repo": "https://github.com/Ygfas/gift"
     }
   ],
-  "anatomi": [
-    { "n": "01", "kanji": "鞘", "name": "Saya", "note": "Sarung: menjaga bilah dari udara dan benturan." },
-    { "n": "02", "kanji": "鎺", "name": "Habaki", "note": "Kunci bilah di mulut sarung, satu-satunya logam yang selalu menyentuh bilah." },
-    { "n": "03", "kanji": "鍔", "name": "Tsuba", "note": "Pelindung tangan, sekaligus penyeimbang berat." },
-    { "n": "04", "kanji": "柄", "name": "Tsuka", "note": "Gagang: tempat seluruh kendali bertumpu." },
-    { "n": "05", "kanji": "頭", "name": "Kashira", "note": "Ujung gagang, penutup yang menentukan apakah pegangan terasa utuh." },
-    { "n": "06", "kanji": "刃", "name": "Ha", "note": "Bilah: bagian yang terlihat, hasil dari lima bagian sebelumnya." }
-  ],
   "keahlian": [
-    { "group": "Interface", "items": ["Next.js", "React", "Tailwind", "TypeScript"] },
-    { "group": "Motion", "items": ["GSAP", "Lenis", "Three.js", "CSS transitions"] },
-    { "group": "Craft", "items": ["SVG & canvas", "WebGL", "Performance budget"] },
-    { "group": "Tooling", "items": ["Git", "Vercel", "Expo", "Figma"] }
+    {
+      "group": "Interface",
+      "items": [
+        "Next.js",
+        "React",
+        "Tailwind",
+        "TypeScript"
+      ]
+    },
+    {
+      "group": "Motion",
+      "items": [
+        "GSAP",
+        "Lenis",
+        "Three.js",
+        "CSS transitions"
+      ]
+    },
+    {
+      "group": "Craft",
+      "items": [
+        "SVG & canvas",
+        "WebGL",
+        "Performance budget"
+      ]
+    },
+    {
+      "group": "Tooling",
+      "items": [
+        "Git",
+        "Vercel",
+        "Expo",
+        "Figma"
+      ]
+    }
   ],
   "proses": [
-    { "n": "01", "title": "Bingkai", "body": "Satu kalimat tujuan, satu daftar hal yang tidak dikerjakan." },
-    { "n": "02", "title": "Bentuk", "body": "Tata letak dulu; gerakan masuk setelah alurnya jelas." },
-    { "n": "03", "title": "Uji", "body": "Ukur bundel dan frame time, bukan perasaan." }
+    {
+      "n": "01",
+      "title": "Bingkai",
+      "body": "Satu kalimat tujuan, satu daftar hal yang tidak dikerjakan."
+    },
+    {
+      "n": "02",
+      "title": "Bentuk",
+      "body": "Tata letak dulu; gerakan masuk setelah alurnya jelas."
+    },
+    {
+      "n": "03",
+      "title": "Uji",
+      "body": "Ukur bundel dan frame time, bukan perasaan."
+    }
   ]
 }

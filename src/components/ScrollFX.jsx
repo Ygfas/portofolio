@@ -50,7 +50,7 @@ export default function ScrollFX() {
               trigger: el,
               start: "top bottom",
               end: "bottom top",
-              scrub: 3,
+              scrub: 5,
               invalidateOnRefresh: true,
             },
           },

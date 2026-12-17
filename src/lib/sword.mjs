@@ -13,11 +13,6 @@ export const KATANA_LAYERS = [
 ];
 
 /** Label anatomi. anchor = fraksi gambar (0..1) dari kiri-atas plate. */
-export const LABELS = [
-  { id: "blade", label: "Bilah", alt: "blade", kanji: "刃", anchor: [0.52, 0.5] },
-  { id: "scabbard", label: "Sarung", alt: "saya", kanji: "鞘", anchor: [0.5, 0.62] },
-];
-
 /**
  * State tiap plate dari dua progress:
  * - unsheathe (0..1): sarung ditarik turun, bilah muncul.
@@ -63,7 +58,3 @@ export function bladeFlash(unsheathe = 0) {
   return Math.max(0, spike) * 0.6;
 }
 
-/** Seberapa terlihat label anatomi. */
-export function labelVisibility(explode = 0) {
-  return clamp01((explode - 0.28) / 0.3);
-}

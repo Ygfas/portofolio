@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clamp01, coverScale, visibleHeight } from "@/lib/scroll.mjs";
-import { KATANA_LAYERS, LABELS, bladeFlash, labelVisibility, layerState } from "@/lib/sword.mjs";
+import { KATANA_LAYERS, bladeFlash, layerState } from "@/lib/sword.mjs";
 
 const FOV = 45;
 const CAM_Z = 16;
@@ -26,7 +26,6 @@ const KATANA_REF_Z = 0.35;
 
 export default function Scene() {
   const canvasRef = useRef(null);
-  const labelRefs = useRef([]);
   const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
@@ -129,7 +128,6 @@ export default function Scene() {
         return { id: cfg.id, mesh, material, baseZ: cfg.z, isAura: cfg.id.startsWith("aura") };
       });
       const katanaById = Object.fromEntries(katanaPlanes.map((plane) => [plane.id, plane]));
-      const labelVec = new THREE.Vector3();
 
       const fit = () => {
         invalidate();
@@ -261,21 +259,6 @@ export default function Scene() {
 
         renderer.render(scene, camera);
         painted = true;
-
-        // label anatomi: proyeksikan anchor plate ke koordinat layar
-        const labelAlpha = labelVisibility(smooth.e);
-        LABELS.forEach((label, index) => {
-          const el = labelRefs.current[index];
-          const plane = katanaById[label.id];
-          if (!el || !plane) return;
-          labelVec.set(label.anchor[0] - 0.5, 0.5 - label.anchor[1], 0);
-          plane.mesh.localToWorld(labelVec);
-          labelVec.project(camera);
-          const px = (labelVec.x * 0.5 + 0.5) * window.innerWidth;
-          const py = (-labelVec.y * 0.5 + 0.5) * window.innerHeight;
-          el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
-          el.style.opacity = String(labelAlpha);
-        });
       };
 
       const tick = () => render();
@@ -334,34 +317,6 @@ export default function Scene() {
       />
       {/* scrim: art monokrom tetap terlihat, teks di luar panel tetap terbaca */}
       <div className="scene-scrim absolute inset-0" />
-
-      {/* label anatomi: posisi ditulis dari proyeksi 3D, teksnya tetap HTML */}
-      <ol aria-label="Anatomi pedang" className="pointer-events-none absolute inset-0 hidden md:block">
-        {LABELS.map((label, index) => (
-          <li
-            key={label.id}
-            ref={(el) => {
-              labelRefs.current[index] = el;
-            }}
-            className="absolute left-0 top-0 opacity-0 will-change-transform"
-          >
-            <div className="-translate-x-full flex items-center gap-3">
-              <div className="glass px-3 py-2">
-                <div className="label !text-ink-soft">
-                  {String(index + 1).padStart(2, "0")} / {label.alt}
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-sm font-medium text-ink">{label.label}</span>
-                  <span lang="ja" aria-hidden="true" className="kanji text-[13px] text-mist">
-                    {label.kanji}
-                  </span>
-                </div>
-              </div>
-              <span className="h-px w-10 bg-vermilion/60" />
-            </div>
-          </li>
-        ))}
-      </ol>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(23,19,14,.34),transparent)]" />
     </div>

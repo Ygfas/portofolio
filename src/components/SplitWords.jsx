@@ -31,7 +31,7 @@ export default function SplitWords({ text, as: Tag = "span", className = "", sta
             trigger: el,
             start: "top 88%",
             end: "bottom 52%",
-            scrub: 3,
+            scrub: 4,
           },
         },
       );

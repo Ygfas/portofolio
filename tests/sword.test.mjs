@@ -2,9 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   KATANA_LAYERS,
-  LABELS,
   bladeFlash,
-  labelVisibility,
   layerState,
 } from "../src/lib/sword.mjs";
 
@@ -13,15 +11,6 @@ test("empat plate katana, id unik, urutan z naik", () => {
   assert.equal(new Set(KATANA_LAYERS.map((l) => l.id)).size, 4);
   const z = KATANA_LAYERS.map((l) => l.z);
   assert.deepEqual([...z].sort((a, b) => a - b), z);
-});
-
-test("label hanya menunjuk plate yang ada, anchor di dalam gambar", () => {
-  const ids = new Set(KATANA_LAYERS.map((l) => l.id));
-  for (const label of LABELS) {
-    assert.ok(ids.has(label.id), `label ${label.id} tidak punya plate`);
-    const [x, y] = label.anchor;
-    assert.ok(x > 0 && x < 1 && y > 0 && y < 1, `anchor ${label.id} di luar 0..1`);
-  }
 });
 
 test("saat istirahat: sarung di posisi nol, bilah tak terlihat", () => {
@@ -68,9 +57,3 @@ test("kilau bilah hanya muncul di sekitar ujung unsheathe", () => {
   assert.ok(bladeFlash(2) === 0 && bladeFlash(-1) === 0);
 });
 
-test("label muncul setelah explode lewat sepertiga", () => {
-  assert.equal(labelVisibility(0), 0);
-  assert.equal(labelVisibility(0.2), 0);
-  assert.ok(labelVisibility(0.58) > 0.95);
-  assert.equal(labelVisibility(1), 1);
-});
