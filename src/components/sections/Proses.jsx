@@ -10,7 +10,7 @@ export default function Proses() {
           {data.proses.map((step, index) => (
             <div key={step.n} data-reveal data-parallax="0.14" style={{ transitionDelay: `${index * 70}ms` }}>
               <div className="hairline" />
-              <p className="display !text-[clamp(34px,4vw,64px)] italic text-vermilion">
+              <p className="display !text-[clamp(34px,4vw,64px)] !leading-[1.1] italic text-vermilion">
                 {step.n}
               </p>
               <h3 className="mt-4 text-lg font-medium tracking-tight text-ink">{step.title}</h3>
