@@ -27,7 +27,7 @@ export default function Tentang() {
               href={data.links.github}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 text-sm text-ink-soft underline decoration-vermilion/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-vermilion"
+              className="mt-8 inline-flex items-center gap-2 text-sm text-vermilion underline decoration-vermilion/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-vermilion"
             >
               Semua proyek di GitHub
             </a>
@@ -37,13 +37,13 @@ export default function Tentang() {
             <div className="glass p-6 md:p-8" data-reveal data-parallax="0.16">
               <p className="label">Data singkat</p>
               <dl className="mt-4">
-                {tentang.fakta.map((item, i) => (
-                  <div key={item.label}>
-                    {i > 0 ? <span className="hairline block" /> : null}
-                    <div className="flex items-baseline justify-between gap-4 py-2.5">
-                      <dt className="label !text-mist">{item.label}</dt>
-                      <dd className="text-right text-sm text-ink">{item.value}</dd>
-                    </div>
+                {tentang.fakta.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-baseline justify-between gap-4 border-t border-ink/15 py-2.5 first:border-t-0 first:pt-0"
+                  >
+                    <dt className="label !text-mist">{item.label}</dt>
+                    <dd className="text-right text-sm text-ink">{item.value}</dd>
                   </div>
                 ))}
               </dl>

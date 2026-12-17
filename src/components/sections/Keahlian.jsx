@@ -15,7 +15,7 @@ export default function Keahlian() {
               data-parallax={(index % 2 === 0 ? 0.1 : -0.1).toString()}
               style={{ transitionDelay: `${index * 70}ms` }}
             >
-              <h3 className="label">{group.group}</h3>
+              <h3 className="label !text-vermilion">{group.group}</h3>
               <ul className="mt-4">
                 {group.items.map((item, i) => (
                   <li key={item}>

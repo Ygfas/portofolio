@@ -12,7 +12,8 @@ export default function Anatomi() {
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-5">
             <h2 className="display !text-[clamp(30px,4vw,58px)] text-ink" data-reveal>
-              Pedang tidak dibaca sebagai satu benda.
+              Pedang tidak dibaca sebagai{" "}
+              <span className="italic text-vermilion">satu benda.</span>
             </h2>
             <p className="mt-6 max-w-[42ch] text-[15px] leading-relaxed text-ink-soft" data-reveal>
               Ia urutan: sarung, gagang, pelindung, bilah. Cara kerja saya sama —

@@ -16,13 +16,13 @@ export default function Hero() {
             <div className="glass p-6 md:p-10">
               <div className="flex items-baseline justify-between gap-4">
                 <p className="label">Portfolio · 2026</p>
-                <span lang="ja" aria-hidden="true" className="kanji text-[13px] text-mist">
+                <span lang="ja" aria-hidden="true" className="kanji text-[13px] text-vermilion">
                   刃
                 </span>
               </div>
               <h1 className="display mt-5 text-ink">
                 YGFAS
-                <span className="block italic text-ink-soft">
+                <span className="block italic text-vermilion">
                   interface &amp; motion
                 </span>
               </h1>

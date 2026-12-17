@@ -12,7 +12,7 @@ export default function SiteFooter() {
             {data.profile.name} · {tahun}
           </p>
           <p className="label hidden md:block">Dibangun dengan Next.js · Three.js · GSAP · Lenis</p>
-          <a href="#hero" className="label hover:text-vermilion">
+          <a href="#hero" className="label text-vermilion hover:underline hover:underline-offset-4">
             Kembali ke atas ↑
           </a>
         </div>

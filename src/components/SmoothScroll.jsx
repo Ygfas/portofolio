@@ -15,6 +15,8 @@ export default function SmoothScroll() {
     }
 
     const lenis = new Lenis({ lerp: 0.1, touchMultiplier: 1.2 });
+    // dipakai SideNav untuk lompat antarbagian dengan easing yang sama
+    window.lenis = lenis;
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
 
@@ -28,6 +30,7 @@ export default function SmoothScroll() {
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      delete window.lenis;
       window.removeEventListener("load", refresh);
     };
   }, []);

@@ -50,9 +50,9 @@ export default function Karya() {
 
                 <div className="flex items-start justify-between gap-6">
                   <div className="flex items-baseline gap-5">
-                    <span className="label shrink-0">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="label shrink-0 text-vermilion">{String(index + 1).padStart(2, "0")}</span>
                     <div>
-                      <h3 className="text-[clamp(20px,2.4vw,30px)] font-medium tracking-tight text-ink">
+                      <h3 className="text-[clamp(20px,2.4vw,30px)] font-medium tracking-tight text-ink transition-colors duration-500 group-hover:text-vermilion">
                         {item.title}
                       </h3>
                       <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-ink-soft">

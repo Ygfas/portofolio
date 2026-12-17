@@ -18,7 +18,7 @@ export default function Manifesto() {
             </blockquote>
           </div>
           <aside className="col-span-12 md:col-span-3 md:pt-6">
-            <p className="label mb-3">Catatan</p>
+            <p className="label mb-3 !text-vermilion">Catatan</p>
             <p className="text-sm leading-relaxed text-ink-soft">
               Setiap animasi di sini punya tugas: menjelaskan kedalaman, urutan, atau
               sebab. Kalau tidak, ia dihapus.

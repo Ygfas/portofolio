@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
+import SideNav from "@/components/SideNav";
 import Scene from "@/components/scene/Scene";
 import "./globals.css";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }) {
       <body>
         <SmoothScroll />
         <Scene />
+        <SideNav />
         <div className="relative z-0">{children}</div>
       </body>
     </html>

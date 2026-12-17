@@ -58,7 +58,7 @@ export default function Kontak() {
           <div className="relative grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-8">
               <h2 className="display !text-[clamp(30px,4vw,58px)] text-ink">
-                Ada yang perlu dibangun?
+                Ada yang perlu <span className="italic text-vermilion">dibangun?</span>
               </h2>
               <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-ink-soft">
                 Ceritakan satu hal yang paling penting dulu. Saya balas dengan
