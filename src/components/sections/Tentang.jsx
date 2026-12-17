@@ -1,4 +1,5 @@
 import SectionHead from "@/components/SectionHead";
+import SplitWords from "@/components/SplitWords";
 import data from "@/data/site.json";
 
 export default function Tentang() {
@@ -11,12 +12,12 @@ export default function Tentang() {
 
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-7">
-            <h2
+            <SplitWords
+              as="h2"
               className="display !text-[clamp(30px,4vw,58px)] text-ink"
-              data-reveal
-            >
-              {tentang.lead}
-            </h2>
+              text={tentang.lead}
+              stagger={0.04}
+            />
             <p className="mt-6 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft" data-reveal>
               {tentang.p1}
             </p>
@@ -34,7 +35,7 @@ export default function Tentang() {
           </div>
 
           <div className="col-span-12 md:col-span-5 md:pl-6">
-            <div className="glass p-6 md:p-8" data-reveal data-parallax="0.16">
+            <div className="glass p-6 md:p-8" data-reveal data-parallax="0.26">
               <p className="label">Data singkat</p>
               <dl className="mt-4">
                 {tentang.fakta.map((item) => (

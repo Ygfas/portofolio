@@ -29,7 +29,8 @@ export default function ScrollFX() {
     items.forEach((el) => observer.observe(el));
 
     // Parallax isi halaman: elemen ber-`data-parallax` bergeser halus saat
-    // section-nya melintas viewport. Faktor 0.05 = 6px, 0.2 = 24px.
+    // section-nya melintas viewport. Faktor 0.05 = ~8px, 0.2 = ~32px.
+    // scrub tinggi = geseran terasa berat, jejak gerak panjang.
     // Dibuat di idle callback supaya tidak berebut dengan hidrasi/LCP.
     let tweens = [];
     let cancelled = false;
@@ -40,15 +41,16 @@ export default function ScrollFX() {
         const k = parseFloat(el.dataset.parallax) || 0.08;
         return gsap.fromTo(
           el,
-          { y: -120 * k },
+          { y: -160 * k, rotate: -k * 6 },
           {
-            y: 120 * k,
+            y: 160 * k,
+            rotate: k * 6,
             ease: "none",
             scrollTrigger: {
               trigger: el,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.7,
+              scrub: 1.8,
               invalidateOnRefresh: true,
             },
           },

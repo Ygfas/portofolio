@@ -1,4 +1,5 @@
 import SectionHead from "@/components/SectionHead";
+import SplitWords from "@/components/SplitWords";
 import data from "@/data/site.json";
 
 export default function Manifesto() {
@@ -8,13 +9,13 @@ export default function Manifesto() {
         <SectionHead n="02" title="Manifesto" note="Kenapa halaman ini bergerak" />
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-9">
-            <blockquote className="glass p-8 md:p-12" data-parallax="0.1">
-              <p
+            <blockquote className="glass p-8 md:p-12" data-parallax="0.16">
+              <SplitWords
+                as="p"
                 className="display !text-[clamp(26px,3.4vw,46px)] !leading-[1.18] text-ink"
-                data-reveal
-              >
-                {data.manifesto}
-              </p>
+                text={data.manifesto}
+                stagger={0.045}
+              />
             </blockquote>
           </div>
           <aside className="col-span-12 md:col-span-3 md:pt-6">

@@ -36,10 +36,10 @@ export default function Karya() {
             <li
               key={item.id}
               data-reveal
-              data-parallax={(0.05 + (index % 3) * 0.03).toFixed(2)}
+              data-parallax={(0.1 + (index % 3) * 0.06).toFixed(2)}
               style={{ transitionDelay: `${index * 70}ms` }}
             >
-              <article className="glass group relative p-6 transition-colors duration-500 hover:border-ink/25 md:p-8">
+              <article className="glass card-fx group relative p-6 md:p-8">
                 <a
                   href={item.url}
                   target="_blank"
@@ -61,7 +61,7 @@ export default function Karya() {
                     </div>
                   </div>
                   <LuArrowUpRight
-                    className="shrink-0 text-vermilion transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    className="shrink-0 text-vermilion transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:rotate-45"
                     aria-hidden="true"
                     size={20}
                   />
@@ -71,7 +71,7 @@ export default function Karya() {
                   <span className="label">
                     {item.role} · {item.year}
                   </span>
-                  <span className="flex items-center gap-2.5 text-mist">
+                  <span className="flex items-center gap-2.5 text-mist transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:gap-3.5">
                     {item.stack.map((tech) => {
                       const Icon = ICONS[tech];
                       return Icon ? <Icon key={tech} size={16} aria-label={tech} /> : null;

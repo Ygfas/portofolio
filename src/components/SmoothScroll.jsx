@@ -14,7 +14,7 @@ export default function SmoothScroll() {
       return;
     }
 
-    const lenis = new Lenis({ lerp: 0.1, touchMultiplier: 1.2 });
+    const lenis = new Lenis({ lerp: 0.075, touchMultiplier: 1.1 });
     // dipakai SideNav untuk lompat antarbagian dengan easing yang sama
     window.lenis = lenis;
     const onScroll = () => ScrollTrigger.update();

@@ -12,7 +12,7 @@ export default function Keahlian() {
               key={group.group}
               className="glass p-6 md:p-8"
               data-reveal
-              data-parallax={(index % 2 === 0 ? 0.1 : -0.1).toString()}
+              data-parallax={(index % 2 === 0 ? 0.2 : -0.2).toString()}
               style={{ transitionDelay: `${index * 70}ms` }}
             >
               <h3 className="label !text-vermilion">{group.group}</h3>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LuMail, LuGithub } from "react-icons/lu";
 import SectionHead from "@/components/SectionHead";
+import Tilt from "@/components/Tilt";
 import data from "@/data/site.json";
 
 export default function Kontak() {
@@ -41,7 +42,8 @@ export default function Kontak() {
     <section id="kontak" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
         <SectionHead n="07" title="Kontak" note="Satu pesan sudah cukup" />
-        <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal data-parallax="0.08">
+        <Tilt>
+          <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal data-parallax="0.16">
           <video
             ref={videoRef}
             src="/bg/loop.webm"
@@ -101,7 +103,8 @@ export default function Kontak() {
               </p>
             </div>
           </div>
-        </div>
+          </div>
+        </Tilt>
       </div>
     </section>
   );

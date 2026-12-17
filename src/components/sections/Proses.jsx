@@ -8,7 +8,7 @@ export default function Proses() {
         <SectionHead n="06" title="Proses" note="Tiga langkah, tidak lebih" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {data.proses.map((step, index) => (
-            <div key={step.n} data-reveal data-parallax="0.14" style={{ transitionDelay: `${index * 70}ms` }}>
+            <div key={step.n} data-reveal data-parallax="0.24" style={{ transitionDelay: `${index * 70}ms` }}>
               <div className="hairline" />
               <p className="display !text-[clamp(34px,4vw,64px)] !leading-[1.1] italic text-vermilion">
                 {step.n}
