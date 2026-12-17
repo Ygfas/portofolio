@@ -22,7 +22,7 @@ export default function Anatomi() {
           </div>
 
           <div className="col-span-12 md:col-span-7">
-            <div className="glass mt-[38vh] max-w-[42ch] p-6 md:ml-auto md:mt-[52vh] md:p-8" data-reveal>
+            <div className="glass mt-[38vh] max-w-[42ch] p-6 md:ml-auto md:mt-[52vh] md:p-8" data-reveal data-parallax="0.18">
               <p className="label">Catatan</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                 Bilah dan sarung dipisah sebagai dua lapisan gambar yang berbeda,

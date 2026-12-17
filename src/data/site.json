@@ -3,16 +3,84 @@
     "name": "Yogi Firmansyah",
     "role": "Frontend Developer & Creative Web Builder",
     "place": "Indonesia",
-    "email": "TODO_ISI_EMAIL"
+    "email": ""
   },
   "links": {
     "github": "https://github.com/Ygfas"
   },
   "manifesto": "Antarmuka yang baik tidak berteriak. Ia mengatur jarak, memberi jeda, dan hanya bergerak saat gerakannya menjelaskan sesuatu.",
   "karya": [
-    { "id": "k1", "title": "TODO_PROYEK_1", "year": 2026, "role": "Desain & build", "stack": ["Next.js", "Three.js", "GSAP"], "url": "TODO_URL_1" },
-    { "id": "k2", "title": "TODO_PROYEK_2", "year": 2026, "role": "Frontend", "stack": ["Expo", "React Native"], "url": "TODO_URL_2" },
-    { "id": "k3", "title": "TODO_PROYEK_3", "year": 2025, "role": "Frontend", "stack": ["React", "Vite"], "url": "TODO_URL_3" }
+    {
+      "id": "cva",
+      "title": "cva",
+      "desc": "Konverter berkas yang seluruhnya jalan di browser: ffmpeg.wasm, fflate, fast-xml-parser.",
+      "year": 2026,
+      "role": "Build & UI",
+      "lang": "JavaScript",
+      "stars": 0,
+      "stack": ["Next.js", "Tailwind", "TypeScript"],
+      "url": "https://github.com/Ygfas/cva"
+    },
+    {
+      "id": "versephone",
+      "title": "VersePhone",
+      "desc": "Toko ponsel: katalog, login Google, dan checkout Midtrans di atas Next.js + MySQL.",
+      "year": 2026,
+      "role": "Full-stack",
+      "lang": "JavaScript",
+      "stars": 0,
+      "stack": ["Next.js", "GSAP", "Vercel"],
+      "url": "https://verse-phone.vercel.app",
+      "repo": "https://github.com/Ygfas/VersePhone"
+    },
+    {
+      "id": "verse-mobile",
+      "title": "VersePhone Mobile",
+      "desc": "Pasangan Android dari VersePhone: Expo, React Native, NativeWind — katalog dan wishlist.",
+      "year": 2026,
+      "role": "Mobile",
+      "lang": "JavaScript",
+      "stars": 1,
+      "stack": ["Expo", "React Native", "Tailwind"],
+      "url": "https://github.com/Ygfas/VersePhone-mobile",
+      "repo": "https://github.com/Ygfas/VersePhone-mobile"
+    },
+    {
+      "id": "astraea",
+      "title": "Astraea",
+      "desc": "Halaman dengan gerak scroll berlapis: Next.js, GSAP, dan Lenis.",
+      "year": 2026,
+      "role": "Frontend",
+      "lang": "JavaScript",
+      "stars": 0,
+      "stack": ["Next.js", "GSAP", "Vercel"],
+      "url": "https://astraea-mu.vercel.app",
+      "repo": "https://github.com/Ygfas/Astraea"
+    },
+    {
+      "id": "image-search",
+      "title": "Image Search",
+      "desc": "Pencarian gambar lewat Unsplash API, ditampilkan sebagai grid tiga dimensi.",
+      "year": 2026,
+      "role": "Frontend",
+      "lang": "JavaScript",
+      "stars": 0,
+      "stack": ["React", "Three.js", "Vite"],
+      "url": "https://image-search-ten-zeta.vercel.app",
+      "repo": "https://github.com/Ygfas/image-search"
+    },
+    {
+      "id": "gift",
+      "title": "Gift",
+      "desc": "Halaman hadiah ulang tahun: konfeti, framer-motion, dan cerita yang dibuka bertahap.",
+      "year": 2026,
+      "role": "Frontend",
+      "lang": "JavaScript",
+      "stars": 0,
+      "stack": ["React", "GSAP", "Vite"],
+      "url": "https://gift-l.vercel.app",
+      "repo": "https://github.com/Ygfas/gift"
+    }
   ],
   "keahlian": [
     { "group": "Interface", "items": ["Next.js", "React", "Tailwind", "TypeScript"] },

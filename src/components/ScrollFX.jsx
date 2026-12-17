@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function ScrollFX() {
   useEffect(() => {
@@ -25,7 +27,48 @@ export default function ScrollFX() {
     );
 
     items.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    // Parallax isi halaman: elemen ber-`data-parallax` bergeser halus saat
+    // section-nya melintas viewport. Faktor 0.05 = 6px, 0.2 = 24px.
+    // Dibuat di idle callback supaya tidak berebut dengan hidrasi/LCP.
+    let tweens = [];
+    let cancelled = false;
+    const startParallax = () => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      tweens = Array.from(document.querySelectorAll("[data-parallax]")).map((el) => {
+        const k = parseFloat(el.dataset.parallax) || 0.08;
+        return gsap.fromTo(
+          el,
+          { y: -120 * k },
+          {
+            y: 120 * k,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.7,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(startParallax, { timeout: 1200 })
+      : setTimeout(startParallax, 400);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else clearTimeout(idle);
+      tweens.forEach((tween) => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      });
+    };
   }, []);
 
   return null;

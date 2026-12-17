@@ -41,7 +41,7 @@ export default function Kontak() {
     <section id="kontak" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
         <SectionHead n="06" title="Kontak" note="Satu pesan sudah cukup" />
-        <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal>
+        <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal data-parallax="0.08">
           <video
             ref={videoRef}
             src="/bg/loop.webm"
@@ -65,18 +65,24 @@ export default function Kontak() {
                 pertanyaan, bukan penawaran.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${data.profile.email}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-paper-hi px-5 py-2.5 text-sm text-paper transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  <LuMail aria-hidden="true" />
-                  {data.profile.email}
-                </a>
+                {data.profile.email ? (
+                  <a
+                    href={`mailto:${data.profile.email}`}
+                    className="group inline-flex items-center gap-2 rounded-full bg-paper-hi px-5 py-2.5 text-sm text-paper transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <LuMail aria-hidden="true" />
+                    {data.profile.email}
+                  </a>
+                ) : null}
                 <a
                   href={data.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm text-ink-soft transition-transform duration-300 hover:-translate-y-0.5"
+                  className={
+                    data.profile.email
+                      ? "inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm text-ink-soft transition-transform duration-300 hover:-translate-y-0.5"
+                      : "inline-flex items-center gap-2 rounded-full bg-paper-hi px-5 py-2.5 text-sm text-paper transition-transform duration-300 hover:-translate-y-0.5"
+                  }
                 >
                   <LuGithub aria-hidden="true" />
                   GitHub

@@ -6,6 +6,7 @@ import Keahlian from "@/components/sections/Keahlian";
 import Proses from "@/components/sections/Proses";
 import Kontak from "@/components/sections/Kontak";
 import SiteFooter from "@/components/SiteFooter";
+import Strip from "@/components/Strip";
 import ScrollFX from "@/components/ScrollFX";
 
 export default function Page() {
@@ -23,6 +24,7 @@ export default function Page() {
         <Manifesto />
         <Anatomi />
         <Karya />
+        <Strip />
         <Keahlian />
         <Proses />
         <Kontak />

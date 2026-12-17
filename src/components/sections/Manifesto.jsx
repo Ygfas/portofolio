@@ -8,7 +8,7 @@ export default function Manifesto() {
         <SectionHead n="01" title="Manifesto" note="Kenapa halaman ini bergerak" />
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-9">
-            <blockquote className="glass p-8 md:p-12">
+            <blockquote className="glass p-8 md:p-12" data-parallax="0.1">
               <p
                 className="display !text-[clamp(26px,3.4vw,46px)] !leading-[1.18] text-ink"
                 data-reveal

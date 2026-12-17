@@ -85,6 +85,14 @@
   .kanji {
     font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
   }
+  .marquee {
+    animation: marquee 34s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      animation: none;
+    }
+  }
   [data-reveal] {
     opacity: 0;
     translate: 0 18px;
@@ -95,5 +103,11 @@
   [data-reveal].is-in {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
