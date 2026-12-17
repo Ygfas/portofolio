@@ -68,7 +68,7 @@ export default function Kontak() {
                 {data.profile.email ? (
                   <a
                     href={`mailto:${data.profile.email}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-paper-hi px-5 py-2.5 text-sm text-paper transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-2 rounded-full bg-invert px-5 py-2.5 text-sm text-invert-ink transition-transform duration-300 hover:-translate-y-0.5"
                   >
                     <LuMail aria-hidden="true" />
                     {data.profile.email}
@@ -81,7 +81,7 @@ export default function Kontak() {
                   className={
                     data.profile.email
                       ? "inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm text-ink-soft transition-transform duration-300 hover:-translate-y-0.5"
-                      : "inline-flex items-center gap-2 rounded-full bg-paper-hi px-5 py-2.5 text-sm text-paper transition-transform duration-300 hover:-translate-y-0.5"
+                      : "inline-flex items-center gap-2 rounded-full bg-invert px-5 py-2.5 text-sm text-invert-ink transition-transform duration-300 hover:-translate-y-0.5"
                   }
                 >
                   <LuGithub aria-hidden="true" />

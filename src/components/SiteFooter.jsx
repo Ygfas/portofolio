@@ -4,7 +4,7 @@ export default function SiteFooter() {
   const tahun = new Date().getFullYear();
 
   return (
-    <footer className="relative pb-10">
+    <footer className="relative pb-28">
       <div className="container-page">
         <div className="hairline" />
         <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

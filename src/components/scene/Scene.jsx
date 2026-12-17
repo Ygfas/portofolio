@@ -333,7 +333,7 @@ export default function Scene() {
         className={`absolute inset-0 h-full w-full grayscale contrast-[1.05] ${webglFailed ? "hidden" : ""}`}
       />
       {/* scrim: art monokrom tetap terlihat, teks di luar panel tetap terbaca */}
-      <div className="absolute inset-0 bg-paper/50" />
+      <div className="scene-scrim absolute inset-0" />
 
       {/* label anatomi: posisi ditulis dari proyeksi 3D, teksnya tetap HTML */}
       <ol aria-label="Anatomi pedang" className="pointer-events-none absolute inset-0 hidden md:block">

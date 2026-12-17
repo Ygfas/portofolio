@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import SideNav from "@/components/SideNav";
+import FloatingNav from "@/components/FloatingNav";
 import Scene from "@/components/scene/Scene";
 import "./globals.css";
 
@@ -36,12 +37,22 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${instrument.variable} antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* tema disetel sebelum paint supaya tidak ada kedip; default gelap */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <SmoothScroll />
         <Scene />
         <SideNav />
+        <FloatingNav />
         <div className="relative z-0">{children}</div>
       </body>
     </html>

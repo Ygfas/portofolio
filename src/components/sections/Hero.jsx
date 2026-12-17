@@ -35,7 +35,7 @@ export default function Hero() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#karya"
-                  className="group inline-flex items-center gap-2 rounded-full bg-paper-hi px-6 py-3 text-sm text-paper transition-transform duration-300 hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 rounded-full bg-invert px-6 py-3 text-sm text-invert-ink transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   Lihat karya
                   <LuArrowUpRight

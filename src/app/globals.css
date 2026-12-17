@@ -1,21 +1,42 @@
 @import "tailwindcss";
 
-@theme inline {
+/* Palet: terang sebagai default, gelap lewat class `dark` di <html>.
+   Tanpa `inline` supaya utilitas Tailwind memakai var() dan bisa ditimpa runtime. */
+@theme {
+  --color-ink: #14110e;
+  --color-ink-soft: #3a342c;
+  --color-paper: #efe6d6;
+  --color-paper-hi: #fbf7f0;
+  --color-mist: #6e6558;
+  --color-vermilion: #b3261e;
+  --color-invert: #14110e;
+  --color-invert-ink: #fbf7f0;
+  --color-sun: #d0342c;
+  --color-glass: rgba(251, 247, 240, 0.72);
+  --color-glass-line: rgba(20, 17, 14, 0.1);
+  --color-rule: rgba(20, 17, 14, 0.14);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument);
+}
+
+html.dark {
   --color-ink: #f2efe8;
   --color-ink-soft: #d8d3c9;
   --color-paper: #0b0b0a;
   --color-paper-hi: #f7f4ee;
   --color-mist: #948d82;
   --color-vermilion: #f4604c;
-  --color-sun: #d0342c;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-instrument);
+  --color-invert: #f7f4ee;
+  --color-invert-ink: #0b0b0a;
+  --color-glass: rgba(10, 10, 9, 0.62);
+  --color-glass-line: rgba(242, 239, 232, 0.14);
+  --color-rule: rgba(242, 239, 232, 0.16);
 }
 
 @layer base {
   html {
-    background: #0b0b0a;
+    background: var(--color-paper);
   }
   body {
     background: transparent;
@@ -69,18 +90,29 @@
     letter-spacing: -0.035em;
   }
   .glass {
-    background: rgba(10, 10, 9, 0.62);
+    background: var(--color-glass);
     backdrop-filter: blur(18px) saturate(1.1);
     -webkit-backdrop-filter: blur(18px) saturate(1.1);
-    border: 1px solid rgba(242, 239, 232, 0.14);
+    border: 1px solid var(--color-glass-line);
     border-radius: 18px;
     box-shadow:
-      0 30px 80px -40px rgba(0, 0, 0, 0.9),
+      0 30px 80px -40px rgba(0, 0, 0, 0.55),
       inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
   .hairline {
     height: 1px;
-    background: rgba(242, 239, 232, 0.16);
+    background: var(--color-rule);
+  }
+  /* lapisan penutup scene: lebih pekat di tema terang supaya teks gelap tetap terbaca */
+  .scene-scrim {
+    background: var(--color-paper);
+    opacity: 0.5;
+  }
+  html.dark .scene-scrim {
+    opacity: 0.5;
+  }
+  html:not(.dark) .scene-scrim {
+    opacity: 0.8;
   }
   .kanji {
     font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
@@ -110,4 +142,35 @@
   to {
     transform: translateX(-50%);
   }
+}
+
+@layer components {
+  /* sorotan cair mengikuti pointer di dalam pill navigasi */
+  .nav-liquid {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(
+      120px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--color-vermilion) 38%, transparent),
+      transparent 70%
+    );
+    opacity: calc(var(--liquid, 0) * 0.7);
+    filter: blur(10px);
+    transition: opacity 0.35s ease;
+  }
+}
+
+/* transisi view-transition untuk pengganti tema */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
 }
