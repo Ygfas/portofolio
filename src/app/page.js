@@ -1,5 +1,11 @@
 import Hero from "@/components/sections/Hero";
+import Manifesto from "@/components/sections/Manifesto";
 import Anatomi from "@/components/sections/Anatomi";
+import Karya from "@/components/sections/Karya";
+import Keahlian from "@/components/sections/Keahlian";
+import Proses from "@/components/sections/Proses";
+import Kontak from "@/components/sections/Kontak";
+import SiteFooter from "@/components/SiteFooter";
 import ScrollFX from "@/components/ScrollFX";
 
 export default function Page() {
@@ -8,13 +14,19 @@ export default function Page() {
       <ScrollFX />
       <a
         href="#hero"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper-hi"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper-hi focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Lewati ke konten
       </a>
       <main id="konten">
         <Hero />
+        <Manifesto />
         <Anatomi />
+        <Karya />
+        <Keahlian />
+        <Proses />
+        <Kontak />
+        <SiteFooter />
       </main>
     </>
   );

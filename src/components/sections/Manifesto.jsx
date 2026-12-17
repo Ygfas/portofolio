@@ -1,0 +1,31 @@
+import SectionHead from "@/components/SectionHead";
+import data from "@/data/site.json";
+
+export default function Manifesto() {
+  return (
+    <section id="manifesto" className="relative py-[clamp(88px,11vw,168px)]">
+      <div className="container-page">
+        <SectionHead n="01" title="Manifesto" note="Kenapa halaman ini bergerak" />
+        <div className="grid grid-cols-12 gap-6">
+          <div className="col-span-12 md:col-span-9">
+            <blockquote className="glass p-8 md:p-12">
+              <p
+                className="display !text-[clamp(26px,3.4vw,46px)] !leading-[1.18] text-ink"
+                data-reveal
+              >
+                {data.manifesto}
+              </p>
+            </blockquote>
+          </div>
+          <aside className="col-span-12 md:col-span-3 md:pt-6">
+            <p className="label mb-3">Catatan</p>
+            <p className="text-sm leading-relaxed text-ink-soft">
+              Setiap animasi di sini punya tugas: menjelaskan kedalaman, urutan, atau
+              sebab. Kalau tidak, ia dihapus.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
