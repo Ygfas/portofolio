@@ -318,7 +318,7 @@ export default function Scene() {
       ) : null}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 h-full w-full contrast-[1.05] saturate-[1.4] ${webglFailed ? "hidden" : ""}`}
+        className={`absolute inset-0 h-full w-full contrast-[1.05] ${webglFailed ? "hidden" : ""}`}
       />
       {/* scrim: art monokrom tetap terlihat, teks di luar panel tetap terbaca */}
       <div className="scene-scrim absolute inset-0" />

@@ -1,5 +1,39 @@
+import { LuGauge, LuPenTool, LuWaves } from "react-icons/lu";
+import {
+  SiCss,
+  SiExpo,
+  SiFigma,
+  SiGit,
+  SiGreensock,
+  SiNextdotjs,
+  SiReact,
+  SiSvg,
+  SiTailwindcss,
+  SiThreedotjs,
+  SiTypescript,
+  SiVercel,
+  SiWebgl,
+} from "react-icons/si";
 import SectionHead from "@/components/SectionHead";
 import data from "@/data/site.json";
+
+const ICONS = {
+  "Next.js": SiNextdotjs,
+  React: SiReact,
+  Tailwind: SiTailwindcss,
+  TypeScript: SiTypescript,
+  GSAP: SiGreensock,
+  Lenis: LuWaves,
+  "Three.js": SiThreedotjs,
+  "CSS transitions": SiCss,
+  "SVG & canvas": SiSvg,
+  WebGL: SiWebgl,
+  "Performance budget": LuGauge,
+  Git: SiGit,
+  Vercel: SiVercel,
+  Expo: SiExpo,
+  Figma: SiFigma,
+};
 
 export default function Keahlian() {
   return (
@@ -20,7 +54,17 @@ export default function Keahlian() {
                 {group.items.map((item, i) => (
                   <li key={item}>
                     {i > 0 ? <span className="hairline block" /> : null}
-                    <span className="block py-2 text-[15px] text-ink-soft">{item}</span>
+                    {(() => {
+                      const Icon = ICONS[item] || LuPenTool;
+                      return (
+                        <span className="group/item flex items-center gap-3 py-2 text-[15px] text-ink-soft transition-colors duration-300 hover:text-ink">
+                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-glass-line bg-glass text-vermilion transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/item:-translate-y-0.5 group-hover/item:scale-110 group-hover/item:rotate-6 [&>svg]:h-[15px] [&>svg]:w-[15px]">
+                            <Icon aria-hidden="true" />
+                          </span>
+                          <span>{item}</span>
+                        </span>
+                      );
+                    })()}
                   </li>
                 ))}
               </ul>

@@ -14,25 +14,39 @@ export default function Hero() {
           <div className="col-span-12 md:col-span-7 lg:col-span-6">
             {/* panel kertas: teks ink selalu terbaca, juga di atas area gelap aset */}
             <div className="glass p-6 md:p-10">
-              <div className="flex items-baseline justify-between gap-4">
-                <p className="label">Portfolio · 2026</p>
-                <span lang="ja" aria-hidden="true" className="kanji text-[13px] text-vermilion">
+              <div className="flex items-center justify-between gap-4" data-reveal>
+                <span className="section-title-n shrink-0">
+                  <span aria-hidden="true" className="pulse-dot" />
+                  Portfolio
+                </span>
+                <span aria-hidden="true" className="section-accent hidden flex-1 sm:block" />
+                <span
+                  lang="ja"
+                  aria-hidden="true"
+                  className="hero-kanji kanji shrink-0 text-[15px] text-vermilion"
+                >
                   刃
                 </span>
               </div>
-              <h1 className="display mt-5 text-ink">
-                YGFAS
+              <h1 className="display mt-5 text-ink" data-reveal style={{ transitionDelay: "90ms" }}>
+                <span className="hero-name">YGFAS</span>
                 <span className="block italic text-vermilion">
                   interface &amp; motion
                 </span>
               </h1>
-              <p className="label mt-5">Yogi Firmansyah — {data.profile.place}</p>
-              <p className="mt-6 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft">
+              <p className="label mt-5" data-reveal style={{ transitionDelay: "160ms" }}>
+                Yogi Firmansyah — {data.profile.place}
+              </p>
+              <p
+                className="mt-6 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft"
+                data-reveal
+                style={{ transitionDelay: "220ms" }}
+              >
                 {data.profile.role}. Saya membangun halaman yang tenang: jarak
                 yang benar, gerakan yang punya alasan, dan detail yang bisa saya
                 jelaskan enam bulan kemudian.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-4" data-reveal style={{ transitionDelay: "300ms" }}>
                 <a
                   href="#karya"
                   className="group inline-flex items-center gap-2 rounded-full bg-invert px-6 py-3 text-sm text-invert-ink transition-transform duration-300 hover:-translate-y-0.5"

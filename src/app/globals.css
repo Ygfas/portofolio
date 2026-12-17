@@ -109,7 +109,7 @@ html.dark {
     opacity: 0.5;
   }
   html.dark .scene-scrim {
-    opacity: 0.42;
+    opacity: 0.56;
   }
   html:not(.dark) .scene-scrim {
     opacity: 0.86;
@@ -136,6 +136,134 @@ html.dark {
     opacity: 1;
     translate: 0 0;
   }
+  /* judul section: serif besar dengan kilau yang bergeser pelan */
+  .section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.6vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+  .section-title-n {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 0.85vw, 12px);
+    line-height: 1;
+    letter-spacing: 0.14em;
+    color: var(--color-vermilion);
+    padding: 0.5em 0.95em;
+    border: 1px solid color-mix(in srgb, var(--color-vermilion) 55%, transparent);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-vermilion) 12%, transparent);
+    box-shadow:
+      0 0 26px -8px color-mix(in srgb, var(--color-vermilion) 80%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  /* garis penghubung judul → catatan dengan denyut cahaya yang berjalan */
+  .section-accent {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    min-width: 32px;
+    overflow: hidden;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-vermilion) 55%, transparent),
+      color-mix(in srgb, var(--color-ink) 14%, transparent)
+    );
+  }
+  .section-accent::after {
+    content: "";
+    position: absolute;
+    inset: -1px auto -1px 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, var(--color-vermilion), transparent);
+    animation: section-accent-run 3.8s ease-in-out infinite;
+  }
+  .section-title-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-ink) 0%,
+      var(--color-ink) 38%,
+      var(--color-vermilion) 50%,
+      var(--color-ink) 62%,
+      var(--color-ink) 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: section-title-sheen 6s ease-in-out infinite;
+    transition: letter-spacing 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .section-title:hover .section-title-text {
+    letter-spacing: 0.01em;
+  }
+  /* judul utama hero: sinkron dengan kilau judul section */
+  .hero-name {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-ink) 0%,
+      var(--color-ink) 40%,
+      var(--color-vermilion) 50%,
+      var(--color-ink) 60%,
+      var(--color-ink) 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: section-title-sheen 6s ease-in-out infinite;
+  }
+  .hero-kanji {
+    text-shadow: 0 0 22px color-mix(in srgb, var(--color-vermilion) 70%, transparent);
+  }
+  /* sub-judul section yang lebih menonjol: lebih besar, titik berdenyut,
+     garis aksen tergambar saat masuk viewport */
+  .subhead {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(16px, 1.5vw, 22px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    padding-bottom: 0.22em;
+    background-image: linear-gradient(90deg, var(--color-vermilion), transparent);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0% 1.5px;
+  }
+  .subhead[data-reveal] {
+    transition:
+      opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+      translate 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.4s ease,
+      background-size 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+  }
+  .subhead.is-in {
+    background-size: 100% 1.5px;
+  }
+  .subhead:hover {
+    color: var(--color-vermilion);
+  }
+  .subhead::before {
+    content: "";
+    flex: none;
+    width: 0.32em;
+    height: 0.32em;
+    border-radius: 9999px;
+    background: var(--color-vermilion);
+    animation: subhead-pulse 2.6s ease-out infinite;
+  }
   /* hover kartu: naik + glow merah, bukan cuma ganti warna */
   .card-fx {
     transition:
@@ -158,6 +286,47 @@ html.dark {
   }
 }
 
+@keyframes subhead-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-vermilion) 60%, transparent);
+  }
+  65%,
+  100% {
+    box-shadow: 0 0 0 0.5em transparent;
+  }
+}
+
+@keyframes section-title-sheen {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes section-accent-run {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+@keyframes header-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer components {
   /* sorotan cair mengikuti pointer di dalam pill navigasi */
   .nav-liquid {
@@ -176,6 +345,44 @@ html.dark {
   }
   .nav-pill:hover .nav-liquid {
     opacity: 0.7;
+  }
+  /* pill aktif: meluncur antar tombol, dengan tepi & glow vermilion */
+  .nav-pill-active {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--color-vermilion) 28%, transparent),
+      color-mix(in srgb, var(--color-vermilion) 12%, transparent)
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-vermilion) 42%, transparent),
+      0 0 22px -6px color-mix(in srgb, var(--color-vermilion) 75%, transparent);
+    transition:
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.3s ease,
+      opacity 0.3s ease;
+  }
+  /* header situs turun pelan saat halaman pertama dibuka */
+  .site-header {
+    animation: header-drop 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  /* titik berdenyut untuk chip kecil */
+  .pulse-dot {
+    display: inline-block;
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-right: 0.6em;
+    border-radius: 9999px;
+    background: var(--color-vermilion);
+    animation: subhead-pulse 2.6s ease-out infinite;
   }
 }
 

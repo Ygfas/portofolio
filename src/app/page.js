@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import SiteHeader from "@/components/SiteHeader";
 import Tentang from "@/components/sections/Tentang";
 import Manifesto from "@/components/sections/Manifesto";
 import Anatomi from "@/components/sections/Anatomi";
@@ -20,6 +21,7 @@ export default function Page() {
       >
         Lewati ke konten
       </a>
+      <SiteHeader />
       <main id="konten" tabIndex={-1} className="outline-none">
         <Hero />
         <Tentang />

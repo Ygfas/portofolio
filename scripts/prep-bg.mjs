@@ -30,7 +30,8 @@ const KATANA_SIZES = [
   { w: 512, q: 80 },
 ];
 
-// Latar sengaja monokrom di aset: aura katana tetap berwarna, latar tidak nyaru.
+// Aset latar berwarna + alpha asli (layer 02..06 RGBA). Jangan greyscale:
+// sharp membuang kanal alpha saat konversi monokrom -> layer jadi opaque.
 await mkdir(OUT, { recursive: true });
 await mkdir("public/katana", { recursive: true });
 const total = { 1455: 0, 1100: 0 };
@@ -38,7 +39,7 @@ const total = { 1455: 0, 1100: 0 };
 for (const { w, q } of SIZES) {
   for (const [name, file] of LAYERS) {
     const out = `${OUT}/${name}-${w}.webp`;
-    await sharp(`${SRC}/${file}`).resize({ width: w }).greyscale().webp({ quality: q, effort: 5 }).toFile(out);
+    await sharp(`${SRC}/${file}`).resize({ width: w }).webp({ quality: q, effort: 5 }).toFile(out);
     const size = (await stat(out)).size;
     total[w] += size;
     console.log(name, w, `${Math.round(size / 1024)}KB`);
@@ -46,7 +47,7 @@ for (const { w, q } of SIZES) {
 
   // still hanya dipakai sebagai fallback <img> saat WebGL gagal, cukup satu ukuran.
   if (w === 1100) {
-    const base = await sharp(`${SRC}/${LAYERS[0][1]}`).resize({ width: w }).greyscale().toBuffer();
+    const base = await sharp(`${SRC}/${LAYERS[0][1]}`).resize({ width: w }).toBuffer();
     const overlays = [];
     for (const [, file] of LAYERS.slice(1)) {
       overlays.push({ input: await sharp(`${SRC}/${file}`).resize({ width: w }).png().toBuffer() });

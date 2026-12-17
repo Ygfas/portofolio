@@ -38,9 +38,9 @@ export default function SideNav() {
         <LineSidebar
           items={SECTIONS.map((item) => item.label)}
           active={active}
-          accentColor="#f4604c"
-          textColor="#d8d3c9"
-          markerColor="#5a5349"
+          accentColor="var(--color-vermilion)"
+          textColor="var(--color-ink-soft)"
+          markerColor="var(--color-rule)"
           markerLength={24}
           markerGap={8}
           maxShift={8}

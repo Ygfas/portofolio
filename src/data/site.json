@@ -40,9 +40,7 @@
     {
       "id": "cva",
       "title": "cva",
-      "desc": "Konverter berkas yang seluruhnya jalan di browser: ffmpeg.wasm, fflate, fast-xml-parser.",
-      "year": 2026,
-      "role": "Build & UI",
+      "desc": "Konverter berkas yang seluruhnya jalan di browser: ffmpeg.wasm, fflate, fast-xml-parser.",      "role": "Build & UI",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -55,9 +53,7 @@
     {
       "id": "versephone",
       "title": "VersePhone",
-      "desc": "Toko ponsel: katalog, login Google, dan checkout Midtrans di atas Next.js + MySQL.",
-      "year": 2026,
-      "role": "Full-stack",
+      "desc": "Toko ponsel: katalog, login Google, dan checkout Midtrans di atas Next.js + MySQL.",      "role": "Full-stack",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -71,9 +67,7 @@
     {
       "id": "verse-mobile",
       "title": "VersePhone Mobile",
-      "desc": "Pasangan Android dari VersePhone: Expo, React Native, NativeWind — katalog dan wishlist.",
-      "year": 2026,
-      "role": "Mobile",
+      "desc": "Pasangan Android dari VersePhone: Expo, React Native, NativeWind — katalog dan wishlist.",      "role": "Mobile",
       "lang": "JavaScript",
       "stars": 1,
       "stack": [
@@ -87,9 +81,7 @@
     {
       "id": "astraea",
       "title": "Astraea",
-      "desc": "Halaman dengan gerak scroll berlapis: Next.js, GSAP, dan Lenis.",
-      "year": 2026,
-      "role": "Frontend",
+      "desc": "Halaman dengan gerak scroll berlapis: Next.js, GSAP, dan Lenis.",      "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -103,9 +95,7 @@
     {
       "id": "image-search",
       "title": "Image Search",
-      "desc": "Pencarian gambar lewat Unsplash API, ditampilkan sebagai grid tiga dimensi.",
-      "year": 2026,
-      "role": "Frontend",
+      "desc": "Pencarian gambar lewat Unsplash API, ditampilkan sebagai grid tiga dimensi.",      "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -119,9 +109,7 @@
     {
       "id": "gift",
       "title": "Gift",
-      "desc": "Halaman hadiah ulang tahun: konfeti, framer-motion, dan cerita yang dibuka bertahap.",
-      "year": 2026,
-      "role": "Frontend",
+      "desc": "Halaman hadiah ulang tahun: konfeti, framer-motion, dan cerita yang dibuka bertahap.",      "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [

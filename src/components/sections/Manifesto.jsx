@@ -6,7 +6,7 @@ export default function Manifesto() {
   return (
     <section id="manifesto" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
-        <SectionHead n="02" title="Manifesto" note="Kenapa halaman ini bergerak" />
+        <SectionHead n="02" title="Manifesto" note="Kenapa halaman ini bergerak" noteBig />
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-9">
             <blockquote className="glass p-8 md:p-12" data-parallax="0.16">

@@ -1,5 +1,6 @@
 import SectionHead from "@/components/SectionHead";
 import SplitWords from "@/components/SplitWords";
+import Lanyard from "@/components/Lanyard";
 import data from "@/data/site.json";
 
 export default function Tentang() {
@@ -8,7 +9,7 @@ export default function Tentang() {
   return (
     <section id="tentang" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
-        <SectionHead n="01" title="Tentang" note="Siapa yang menulis halaman ini" />
+        <SectionHead n="01" title="Tentang" note="Siapa yang menulis halaman ini" noteBig />
 
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-7">
@@ -35,19 +36,12 @@ export default function Tentang() {
           </div>
 
           <div className="col-span-12 md:col-span-5 md:pl-6">
-            <div className="glass p-6 md:p-8" data-reveal data-parallax="0.26">
-              <p className="label">Data singkat</p>
-              <dl className="mt-4">
-                {tentang.fakta.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-baseline justify-between gap-4 border-t border-ink/15 py-2.5 first:border-t-0 first:pt-0"
-                  >
-                    <dt className="label !text-mist">{item.label}</dt>
-                    <dd className="text-right text-sm text-ink">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="relative h-[clamp(440px,62vh,640px)] w-full">
+              <Lanyard
+                frontImage="/lanyard/front.jpg"
+                backImage="/lanyard/back.jpg"
+                strapImage="/lanyard/band.jpg"
+              />
             </div>
           </div>
         </div>

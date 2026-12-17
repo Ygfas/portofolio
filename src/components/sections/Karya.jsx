@@ -69,7 +69,7 @@ export default function Karya() {
 
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <span className="label">
-                    {item.role} · {item.year}
+                    {item.role}
                   </span>
                   <span className="flex items-center gap-2.5 text-mist transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:gap-3.5">
                     {item.stack.map((tech) => {
