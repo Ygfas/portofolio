@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuMail, LuGithub } from "react-icons/lu";
 import SectionHead from "@/components/SectionHead";
 import data from "@/data/site.json";
 
 export default function Kontak() {
   const [jam, setJam] = useState("");
+  const videoRef = useRef(null);
 
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("id-ID", {
@@ -20,12 +21,41 @@ export default function Kontak() {
     return () => clearInterval(id);
   }, []);
 
+  // Video hanya diputar saat section ini terlihat, dan tidak sama sekali kalau
+  // pengguna minta reduced motion (poster statis sudah cukup).
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="kontak" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="container-page">
         <SectionHead n="06" title="Kontak" note="Satu pesan sudah cukup" />
-        <div className="glass p-8 md:p-12" data-reveal>
-          <div className="grid grid-cols-12 items-end gap-6">
+        <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal>
+          <video
+            ref={videoRef}
+            src="/bg/loop.webm"
+            poster="/bg/loop-poster.webp"
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            tabIndex={-1}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 grayscale"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-paper/55" />
+          <div className="relative grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-8">
               <h2 className="display !text-[clamp(30px,4vw,58px)] text-ink">
                 Ada yang perlu dibangun?
