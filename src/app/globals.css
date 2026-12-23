@@ -29,8 +29,8 @@ html.dark {
   --color-vermilion: #f4604c;
   --color-invert: #f7f4ee;
   --color-invert-ink: #0b0b0a;
-  --color-glass: rgba(10, 10, 9, 0.62);
-  --color-glass-line: rgba(242, 239, 232, 0.14);
+  --color-glass: rgba(30, 27, 24, 0.72);
+  --color-glass-line: rgba(242, 239, 232, 0.16);
   --color-rule: rgba(242, 239, 232, 0.16);
 }
 
@@ -99,9 +99,62 @@ html.dark {
       0 30px 80px -40px rgba(0, 0, 0, 0.55),
       inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
+  /* panel manifesto: lebih terang dari glass biasa, dengan pendar vermilion */
+  .manifesto-panel {
+    background:
+      radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--color-vermilion) 16%, transparent), transparent 58%),
+      linear-gradient(135deg, color-mix(in srgb, var(--color-paper-hi) 7%, transparent), transparent 55%),
+      var(--color-glass);
+  }
   .hairline {
     height: 1px;
     background: var(--color-rule);
+  }
+  /* CTA liquid glass ringan (CSS saja): kaca tembus pandang dengan kilau */
+  .liquid-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--color-ink);
+    border: 1px solid color-mix(in srgb, var(--color-vermilion) 42%, var(--color-glass-line));
+    background:
+      linear-gradient(125deg, color-mix(in srgb, var(--color-paper-hi) 16%, transparent), transparent 46%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-vermilion) 32%, transparent), color-mix(in srgb, var(--color-vermilion) 12%, transparent)),
+      var(--color-glass);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -10px 18px -12px rgba(0, 0, 0, 0.55),
+      0 16px 36px -18px color-mix(in srgb, var(--color-vermilion) 75%, transparent);
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .liquid-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      90px circle at 50% 0%,
+      rgba(255, 255, 255, 0.4),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .liquid-btn:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--color-vermilion) 70%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -10px 18px -12px rgba(0, 0, 0, 0.55),
+      0 22px 44px -18px color-mix(in srgb, var(--color-vermilion) 85%, transparent);
+  }
+  .liquid-btn:hover::before {
+    opacity: 1;
   }
   /* lapisan penutup scene: lebih pekat di tema terang supaya teks gelap tetap terbaca */
   .scene-scrim {
@@ -130,11 +183,28 @@ html.dark {
     translate: 0 26px;
     transition:
       opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-      translate 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+      translate 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-reveal="left"] {
+    translate: -64px 0;
+  }
+  [data-reveal="right"] {
+    translate: 64px 0;
+  }
+  [data-reveal="scale"] {
+    translate: 0 24px;
+    scale: 0.94;
+  }
+  [data-reveal="blur"] {
+    filter: blur(10px);
+    translate: 0 18px;
   }
   [data-reveal].is-in {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
+    filter: blur(0);
   }
   /* judul section: serif besar dengan kilau yang bergeser pelan */
   .section-title {
@@ -223,6 +293,22 @@ html.dark {
   }
   .hero-kanji {
     text-shadow: 0 0 22px color-mix(in srgb, var(--color-vermilion) 70%, transparent);
+  }
+  /* hero: satu nama raksasa di tengah, tanpa panel latar */
+  .hero-giant {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(80px, 44vw, 540px);
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+  }
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(22px, 3.6vw, 54px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-vermilion);
   }
   /* sub-judul section yang lebih menonjol: lebih besar, titik berdenyut,
      garis aksen tergambar saat masuk viewport */

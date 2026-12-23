@@ -10,10 +10,7 @@ const PRINSIP = [
 
 export default function Anatomi() {
   return (
-    <section
-      id="anatomi"
-      className="relative min-h-[130vh] py-[clamp(88px,11vw,168px)]"
-    >
+    <section id="anatomi" className="relative py-[clamp(88px,11vw,168px)]">
       <div className="pointer-events-none absolute right-2 top-0 hidden h-full lg:block">
         <ProgressRail target="#anatomi" />
       </div>
@@ -21,7 +18,7 @@ export default function Anatomi() {
       <div className="container-page">
         <SectionHead n="03" title="Anatomi" note="Bentuk, ruang, urutan" />
 
-        <div className="grid grid-cols-12 gap-6">
+        <div className="grid grid-cols-12 items-center gap-6">
           <div className="col-span-12 md:col-span-5">
             <h2 className="display !text-[clamp(30px,4vw,58px)] text-ink" data-reveal>
               Tiap halaman punya{" "}
@@ -38,8 +35,9 @@ export default function Anatomi() {
                 <div
                   key={judul}
                   className="border-t border-ink/15 pt-3"
-                  data-reveal
-                  data-parallax={(0.08 + index * 0.04).toFixed(2)}
+                  data-reveal={index % 2 === 0 ? "left" : "right"}
+                  data-parallax={(0.06 + index * 0.04).toFixed(2)}
+                  data-parallax-x={(index % 2 === 0 ? 0.04 : -0.04).toFixed(2)}
                   style={{ transitionDelay: `${index * 80}ms` }}
                 >
                   <dt className="label text-vermilion">{judul}</dt>
@@ -53,16 +51,19 @@ export default function Anatomi() {
 
           <div className="col-span-12 md:col-span-7">
             <div
-              className="relative mt-10 h-[clamp(380px,52vh,560px)] w-full md:mt-0"
-              data-parallax="0.14"
+              className="glass relative mt-10 h-[clamp(380px,52vh,560px)] w-full overflow-hidden p-5 md:mt-0 md:p-6"
+              data-parallax="0.12"
+              data-parallax-x="-0.05"
             >
-              <ObjectField />
-              <span className="label pointer-events-none absolute left-0 top-0">
-                06 bentuk · bergerak mengikuti scroll
-              </span>
-              <span className="label pointer-events-none absolute bottom-0 right-0">
-                three.js
-              </span>
+              <div className="relative h-full w-full">
+                <ObjectField />
+                <span className="label pointer-events-none absolute left-0 top-0">
+                  06 bentuk · bergerak mengikuti scroll
+                </span>
+                <span className="label pointer-events-none absolute bottom-0 right-0">
+                  three.js
+                </span>
+              </div>
             </div>
           </div>
         </div>

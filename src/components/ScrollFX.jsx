@@ -28,8 +28,9 @@ export default function ScrollFX() {
 
     items.forEach((el) => observer.observe(el));
 
-    // Parallax isi halaman: elemen ber-`data-parallax` bergeser halus saat
-    // section-nya melintas viewport. Faktor 0.05 = ~8px, 0.2 = ~32px.
+    // Parallax isi halaman: elemen ber-`data-parallax` (y) dan `data-parallax-x`
+    // (x) bergeser halus saat section-nya melintas viewport, sehingga elemen
+    // bisa saling menyilang/masuk-keluar dari tepi. Faktor 0.05 = ~8px, 0.2 = ~32px.
     // scrub tinggi = geseran terasa berat, jejak gerak panjang.
     // Dibuat di idle callback supaya tidak berebut dengan hidrasi/LCP.
     let tweens = [];
@@ -37,20 +38,21 @@ export default function ScrollFX() {
     const startParallax = () => {
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
-      tweens = Array.from(document.querySelectorAll("[data-parallax]")).map((el) => {
-        const k = parseFloat(el.dataset.parallax) || 0.08;
+      tweens = Array.from(document.querySelectorAll("[data-parallax], [data-parallax-x]")).map((el) => {
+        const ky = parseFloat(el.dataset.parallax) || 0;
+        const kx = parseFloat(el.dataset.parallaxX) || 0;
         return gsap.fromTo(
           el,
-          { y: -240 * k, rotate: -k * 7 },
+          { y: () => -window.innerHeight * ky, x: () => -window.innerWidth * kx },
           {
-            y: 240 * k,
-            rotate: k * 7,
+            y: () => window.innerHeight * ky,
+            x: () => window.innerWidth * kx,
             ease: "none",
             scrollTrigger: {
               trigger: el,
               start: "top bottom",
               end: "bottom top",
-              scrub: 5,
+              scrub: 7,
               invalidateOnRefresh: true,
             },
           },

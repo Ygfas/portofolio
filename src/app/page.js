@@ -10,6 +10,7 @@ import Kontak from "@/components/sections/Kontak";
 import SiteFooter from "@/components/SiteFooter";
 import Strip from "@/components/Strip";
 import ScrollFX from "@/components/ScrollFX";
+import GradualBlur from "@/components/GradualBlur";
 
 export default function Page() {
   return (
@@ -34,6 +35,14 @@ export default function Page() {
         <Kontak />
         <SiteFooter />
       </main>
+      <GradualBlur
+        position="bottom"
+        target="page"
+        height="8rem"
+        strength={2.2}
+        layers={8}
+        zIndex={20}
+      />
     </>
   );
 }

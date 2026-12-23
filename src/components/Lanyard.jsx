@@ -22,6 +22,8 @@ const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
 const FACE_WIDTH = 1024;
+// Ruang gambar ekstra di luar kotak kolom supaya kartu tidak terpotong saat ditarik.
+const BLEED = 56;
 
 const FINISHES = {
   glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
@@ -768,7 +770,10 @@ const Lanyard = ({
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 1;
     const canvas = renderer.domElement;
-    canvas.className = 'block w-full h-full';
+    canvas.className = 'block';
+    canvas.style.position = 'absolute';
+    canvas.style.left = `${-BLEED}px`;
+    canvas.style.top = `${-BLEED}px`;
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
 
@@ -911,7 +916,11 @@ const Lanyard = ({
     const frameView = () => {
       const s = settingsRef.current;
       const aspect = view.width / view.height;
-      let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
+      // Kanvas lebih besar dari kolom (bleed); kecilkan rasio ukuran agar besar
+      // kartu di layar tetap sama seperti sebelumnya.
+      const baseH = Math.max(1, container.clientHeight || view.height);
+      const size = clamp(s.size, 0.15, 0.9) * (baseH / view.height);
+      let viewHeight = layout.height / size;
       const minimumWidth = layout.width / 0.72;
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
@@ -924,7 +933,8 @@ const Lanyard = ({
       foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-      const anchorY = viewHeight / 2 + 0.2;
+      // Titik gantung tepat di tepi atas kolom, di balik dudukan (mount) DOM.
+      const anchorY = viewHeight / 2 - (BLEED / view.height) * viewHeight + 0.02;
       const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
       sim.anchor.set(anchorX, anchorY, 0);
@@ -1241,10 +1251,11 @@ const Lanyard = ({
     canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
     const resize = () => {
-      view.width = Math.max(1, container.clientWidth);
-      view.height = Math.max(1, container.clientHeight);
+      const rect = container.getBoundingClientRect();
+      view.width = Math.max(1, rect.width + BLEED * 2);
+      view.height = Math.max(1, rect.height + BLEED * 2);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      renderer.setSize(view.width, view.height, true);
       apply();
       render();
     };
@@ -1287,7 +1298,12 @@ const Lanyard = ({
   }, []);
 
   return (
-    <div ref={containerRef} className={`relative w-full h-full overflow-hidden ${className}`.trim()} style={style} />
+    <div ref={containerRef} className={`relative w-full h-full ${className}`.trim()} style={style}>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 z-10 h-3 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-glass-line bg-glass shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+      />
+    </div>
   );
 };
 

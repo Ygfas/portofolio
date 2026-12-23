@@ -24,7 +24,7 @@
       },
       {
         "label": "Repo publik",
-        "value": "15"
+        "value": "16"
       },
       {
         "label": "Fokus",
@@ -39,8 +39,10 @@
   "karya": [
     {
       "id": "cva",
+      "image": "/karya/cva.webp",
       "title": "cva",
-      "desc": "Konverter berkas yang seluruhnya jalan di browser: ffmpeg.wasm, fflate, fast-xml-parser.",      "role": "Build & UI",
+      "desc": "Konverter berkas yang seluruhnya jalan di browser: ffmpeg.wasm, fflate, fast-xml-parser.",
+      "role": "Build & UI",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -48,12 +50,15 @@
         "Tailwind",
         "TypeScript"
       ],
-      "url": "https://github.com/Ygfas/cva"
+      "url": "https://alihkan-file.vercel.app",
+      "repo": "https://github.com/Ygfas/cva"
     },
     {
       "id": "versephone",
+      "image": "/karya/versephone.webp",
       "title": "VersePhone",
-      "desc": "Toko ponsel: katalog, login Google, dan checkout Midtrans di atas Next.js + MySQL.",      "role": "Full-stack",
+      "desc": "Toko ponsel: katalog, login Google, dan checkout Midtrans di atas Next.js + MySQL.",
+      "role": "Full-stack",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -66,8 +71,10 @@
     },
     {
       "id": "verse-mobile",
+      "image": "/karya/verse-mobile.webp",
       "title": "VersePhone Mobile",
-      "desc": "Pasangan Android dari VersePhone: Expo, React Native, NativeWind — katalog dan wishlist.",      "role": "Mobile",
+      "desc": "Pasangan Android dari VersePhone: Expo, React Native, NativeWind — katalog dan wishlist.",
+      "role": "Mobile",
       "lang": "JavaScript",
       "stars": 1,
       "stack": [
@@ -79,9 +86,43 @@
       "repo": "https://github.com/Ygfas/VersePhone-mobile"
     },
     {
+      "id": "funiture-form",
+      "image": "/karya/funiture-form.webp",
+      "title": "Forma Sofa Studio",
+      "desc": "Konfigurator sofa 3D yang jalan di browser: React Three Fiber, postprocessing, Vite.",
+      "role": "3D & UI",
+      "lang": "JavaScript",
+      "stars": 0,
+      "stack": [
+        "React",
+        "Three.js",
+        "Vite"
+      ],
+      "url": "https://github.com/Ygfas/funiture-form",
+      "repo": "https://github.com/Ygfas/funiture-form"
+    },
+    {
+      "id": "snapbox",
+      "image": "/karya/snapbox.webp",
+      "title": "Snapbox",
+      "desc": "Photobooth web untuk laptop: layout 1–4 foto, hitung mundur, lalu kirim lewat email — tanpa login.",
+      "role": "Full-stack",
+      "lang": "TypeScript",
+      "stars": 1,
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vercel"
+      ],
+      "url": "https://snapbox-y.vercel.app",
+      "repo": "https://github.com/Ygfas/Snapbox"
+    },
+    {
       "id": "astraea",
+      "image": "/karya/astraea.webp",
       "title": "Astraea",
-      "desc": "Halaman dengan gerak scroll berlapis: Next.js, GSAP, dan Lenis.",      "role": "Frontend",
+      "desc": "Halaman dengan gerak scroll berlapis: Next.js, GSAP, dan Lenis.",
+      "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -94,8 +135,10 @@
     },
     {
       "id": "image-search",
+      "image": "/karya/image-search.webp",
       "title": "Image Search",
-      "desc": "Pencarian gambar lewat Unsplash API, ditampilkan sebagai grid tiga dimensi.",      "role": "Frontend",
+      "desc": "Pencarian gambar lewat Unsplash API, ditampilkan sebagai grid tiga dimensi.",
+      "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -108,8 +151,10 @@
     },
     {
       "id": "gift",
+      "image": "/karya/gift.webp",
       "title": "Gift",
-      "desc": "Halaman hadiah ulang tahun: konfeti, framer-motion, dan cerita yang dibuka bertahap.",      "role": "Frontend",
+      "desc": "Halaman hadiah ulang tahun: konfeti, framer-motion, dan cerita yang dibuka bertahap.",
+      "role": "Frontend",
       "lang": "JavaScript",
       "stars": 0,
       "stack": [
@@ -119,6 +164,22 @@
       ],
       "url": "https://gift-l.vercel.app",
       "repo": "https://github.com/Ygfas/gift"
+    },
+    {
+      "id": "lensa-ilmu",
+      "image": "/karya/lensa-ilmu.webp",
+      "title": "Lensa Ilmu",
+      "desc": "Situs materi belajar ringan yang dibangun dengan HTML/CSS dan dideploy ke Vercel.",
+      "role": "Frontend",
+      "lang": "HTML",
+      "stars": 0,
+      "stack": [
+        "HTML",
+        "CSS",
+        "Vercel"
+      ],
+      "url": "https://lensa-ilmu.vercel.app",
+      "repo": "https://github.com/Ygfas/lensa_ilmu"
     }
   ],
   "keahlian": [

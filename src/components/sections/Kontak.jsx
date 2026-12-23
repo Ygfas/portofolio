@@ -43,7 +43,7 @@ export default function Kontak() {
       <div className="container-page">
         <SectionHead n="07" title="Kontak" note="Satu pesan sudah cukup" />
         <Tilt>
-          <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal data-parallax="0.16">
+          <div className="glass relative overflow-hidden p-8 md:p-12" data-reveal="scale" data-parallax="0.14" data-parallax-x="0.05">
           <video
             ref={videoRef}
             src="/bg/loop.webm"
